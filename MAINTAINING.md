@@ -40,4 +40,4 @@ Open a pull request from `website-v3` to `main` on GitHub. Obtain maintainer app
 
 ## Planned alpha
 
-Edit `data/releases/planned.json` to change the alpha target or description everywhere it is shown. It is distinct from the published release list. Rebuild and validate. Never add a link or checksum for an unavailable artifact. The official kernel source page must remain labelled as preparation until its repository and contents have been verified.
+Edit `data/releases/planned.json` to change the alpha target or description everywhere it is shown. It is distinct from the published release list. Rebuild and validate. Never add a link or checksum for an unavailable artifact. The public development source URL and label are maintained in `data/project.json`. Keep its experimental status and corresponding-source limitations accurate.
