@@ -38,5 +38,9 @@
     "a52sxq",
     "q2q",
     "avalon"
-  ]
+  ],
+  "kernel_source": {
+    "url": "https://github.com/Project-Revayra/linux-sagit",
+    "label": "Experimental Mi 6 kernel development source"
+  }
 }

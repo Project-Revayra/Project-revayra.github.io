@@ -51,6 +51,12 @@ def main(root):
  for page in ('index.html','devices/sagit.html','downloads.html','docs/roadmap.html','news/sagit-alpha.html'):
   f=root/page
   if not f.exists() or planned['version'] not in f.read_text() or planned['target_date'] not in f.read_text(): errors.append('Missing planned release on '+page)
+ project=json.loads((ROOT/'data/project.json').read_text())
+ kernel=project.get('kernel_source',{}).get('url','')
+ if urlsplit(kernel).scheme != 'https':errors.append('Invalid kernel source URL')
+ for page in ('index.html','devices/sagit.html','downloads.html','docs/kernel-source.html','docs/index.html','contribute.html'):
+  f=root/page
+  if not f.exists() or kernel not in f.read_text():errors.append('Missing kernel source link on '+page)
  for e in errors:print(e)
  print(f'Checked {len(pages)} HTML pages; {len(errors)} errors')
  return bool(errors)

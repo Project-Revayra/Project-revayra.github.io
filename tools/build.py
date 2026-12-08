@@ -30,6 +30,8 @@ def build(output):
         nav = ''.join('<a href="{}{}"{}>{}</a>'.format(prefix, esc(url), ' aria-current="page"' if (str(path)==url or (url.endswith('/index.html') and str(path).startswith(url.split('/')[0]+'/'))) else '', esc(label)) for label,url in project['navigation'])
         nav += '<a href="https://github.com/Project-Revayra">GitHub ↗</a>'
         body = page['body']
+        source = project['kernel_source']
+        body = body.replace('{{kernel_source}}', '<a href="{}">{}</a>'.format(esc(source['url']), esc(source['label'])))
         if '{{planned_release}}' in body:
             r = load('data/releases/planned.json')
             summary = '<section class="notice"><h2>{}</h2><p><strong>{}</strong> · {} · {} · {}</p><p>Target: <time datetime="{}">{}</time>. This is a target, not a guaranteed release date. Publication depends on hardware safety, stability, reproducibility and installation testing. No download is available yet.</p></section>'.format(esc(r['name']),esc(r['version']),esc(r['device']),esc(r['operating_system']),esc(r['classification']),esc(r['target_date']),esc(r['target_date']))
