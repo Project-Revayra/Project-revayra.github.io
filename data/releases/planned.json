@@ -1,0 +1,8 @@
+{
+  "name": "Project Revayra — Sagit Alpha 1",
+  "version": "v0.1.0-alpha.1",
+  "target_date": "2027-01-15",
+  "device": "Xiaomi Mi 6 (sagit)",
+  "operating_system": "Fedora ARM64 with KDE Plasma",
+  "classification": "Experimental developer alpha"
+}

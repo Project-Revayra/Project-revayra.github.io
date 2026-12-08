@@ -1,0 +1,42 @@
+{
+  "name": "Project Revayra",
+  "email": "dehhh750@gmail.com",
+  "base_url": "https://project-revayra.github.io/",
+  "navigation": [
+    [
+      "Home",
+      "index.html"
+    ],
+    [
+      "Devices",
+      "devices/index.html"
+    ],
+    [
+      "Downloads",
+      "downloads.html"
+    ],
+    [
+      "Documentation",
+      "docs/index.html"
+    ],
+    [
+      "News",
+      "news/index.html"
+    ],
+    [
+      "Contribute",
+      "contribute.html"
+    ],
+    [
+      "About",
+      "about.html"
+    ]
+  ],
+  "device_order": [
+    "sagit",
+    "alioth",
+    "a52sxq",
+    "q2q",
+    "avalon"
+  ]
+}

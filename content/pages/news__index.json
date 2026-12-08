@@ -1,0 +1,5 @@
+{
+  "path": "news/index.html",
+  "title": "News | Project Revayra",
+  "body": "<div class=\"page-head\"><div class=\"wrap\"><div class=crumb><a href=\"../index.html\">Home</a> / News</div><h1>Development news</h1><p>Project announcements and summaries of device work.</p></div></div><div class=\"wrap page-body\"><div class=\"news-row\"><time>7 Dec 2026</time><div><h3><a href=\"founding.html\">Introducing Project Revayra</a></h3><p>An independent project, its first device and an invitation to contribute.</p></div></div><div class=\"news-row\"><time>7 Dec 2026</time><div><h3><a href=\"sagit-progress.html\">Xiaomi Mi 6 development notes</a></h3><p>A summary of recent on-device testing and what remains before release.</p></div></div><div class=\"news-row\"><time>7 Dec 2026</time><div><h3><a href=\"alioth-next.html\">Poco F3: the next target</a></h3><p>Preliminary work, community references and the planned handover from sagit.</p></div></div></div><div class=\"wrap section\">{{planned_release}}</div><div class=\"wrap section\"><a href=\"sagit-alpha.html\">Read the Sagit Alpha 1 planning announcement</a></div>"
+}

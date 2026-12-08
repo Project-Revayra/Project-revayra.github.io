@@ -1,0 +1,3 @@
+# Website instructions for future agents
+
+Read MAINTAINING.md before editing. Work only in this repository. Preserve existing changes and the official logo. Edit sources and run `python3 tools/build.py` and `python3 tools/validate.py`; never make generated HTML the sole source of a change. Hardware status must cite actual test evidence, configuration, date and limitations. Do not infer success, default-build integration or support from upstream reports. Protect speaker and charging hardware; do not publish unverified flashing instructions or private logs. Keep the design restrained and accessible. Do not push, merge, change deployment settings or publish without maintainer permission.

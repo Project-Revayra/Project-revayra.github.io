@@ -1,0 +1,15 @@
+{
+  "name": "Samsung Galaxy A52s 5G",
+  "specifications": {
+    "Codename": "a52sxq",
+    "Processor": "Snapdragon 778G",
+    "Platform": "SM7325",
+    "Graphics": "Adreno 642L",
+    "Display": "6.5-inch AMOLED",
+    "Released": "2021"
+  },
+  "codename": "a52sxq",
+  "status": "planned",
+  "status_label": "Planned",
+  "summary": "A planned mainline-oriented port."
+}

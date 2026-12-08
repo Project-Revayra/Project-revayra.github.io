@@ -1,11 +1,11 @@
 # Project Revayra website
 
-Static multipage website for GitHub Pages. No build step, external fonts or JavaScript libraries required.
+Source and generated static HTML for the official Project Revayra website. Python 3 and its standard library are sufficient to build and validate the site; no permanent backend is required.
 
-## Publish
-Extract the ZIP. Upload the contents of the archive to the root of the `Project-Revayra/project-revayra.github.io` repository (not the ZIP or an enclosing folder). Replace `index.html` and keep the `assets`, `devices`, `docs` and `news` folders intact. Commit to `main`. GitHub Pages should use `main` and `/ (root)`. The optional `.nojekyll` file disables Jekyll processing.
+```sh
+python3 tools/build.py
+python3 tools/validate.py
+python3 -m http.server 8000
+```
 
-## Edit
-Each page is plain HTML. Shared styles and behavior are in `assets/style.css` and `assets/site.js`. Device illustrations are local SVG files; they are not photos or actual test screenshots. Replace them with appropriately licensed photos or your own documented images when available.
-
-Content reflects the project status as reported on December 7, 2026. No public device releases are represented as available. Contact form creates an email draft locally; it does not transmit or store information.
+Open http://localhost:8000/. The repository root remains the generated GitHub Pages output. See [MAINTAINING.md](MAINTAINING.md) for editing data, review and publication. Device illustrations are schematics, not photographs. No public installable release is currently listed.

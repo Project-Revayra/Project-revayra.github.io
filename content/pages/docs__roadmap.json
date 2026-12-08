@@ -1,0 +1,5 @@
+{
+  "path": "docs/roadmap.html",
+  "title": "Development roadmap | Project Revayra",
+  "body": "<div class=\"page-head\"><div class=\"wrap\"><p class=\"crumb\"><a href=\"../index.html\">Home</a> / <a href=\"index.html\">Documentation</a></p><h1>Development roadmap</h1></div></div><div class=\"wrap page-body\"><article class=\"article\">{{planned_release}}<h2>Alpha preparation</h2><p>Priorities include reliable boot and reboot, Fedora KDE, accelerated graphics, stable Wi-Fi, conservative USB charging and safe role switching, documented experimental audio limitations, haptics validation, a clean image, complete corresponding kernel source, installation and recovery instructions, SHA256 checksums and known issues.</p><p>Features that remain unresolved are not automatically release blockers unless they create significant hardware safety or data integrity risks.</p><h2>Later work</h2><p>After the Mi 6, continue Poco F3 development, investigate Galaxy A52s mainline support and Fold3 display switching, and research the OnePlus Nord 4.</p><p><a href=\"kernel-source.html\">Kernel source preparation</a></p></article></div>"
+}

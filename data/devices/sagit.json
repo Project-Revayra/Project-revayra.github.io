@@ -1,0 +1,15 @@
+{
+  "name": "Xiaomi Mi 6",
+  "specifications": {
+    "Codename": "sagit",
+    "Processor": "Snapdragon 835",
+    "Platform": "MSM8998",
+    "Graphics": "Adreno 540",
+    "Display": "5.15-inch LCD",
+    "Released": "2017"
+  },
+  "codename": "sagit",
+  "status": "active",
+  "status_label": "Active development",
+  "summary": "The founding device; Fedora ARM64 and KDE have been demonstrated."
+}
