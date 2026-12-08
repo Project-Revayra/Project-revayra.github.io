@@ -1,0 +1,15 @@
+{
+  "name": "OnePlus Nord 4",
+  "specifications": {
+    "Codename": "avalon",
+    "Processor": "Snapdragon 7+ Gen 3",
+    "Platform": "SM7675",
+    "Graphics": "Adreno 732",
+    "Display": "6.74-inch AMOLED",
+    "Released": "2024"
+  },
+  "codename": "avalon",
+  "status": "research",
+  "status_label": "Long-term research",
+  "summary": "A future native Linux research target."
+}

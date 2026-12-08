@@ -1,0 +1,15 @@
+{
+  "name": "Poco F3",
+  "specifications": {
+    "Codename": "alioth",
+    "Processor": "Snapdragon 870",
+    "Platform": "SM8250 family",
+    "Graphics": "Adreno 650",
+    "Display": "6.67-inch AMOLED",
+    "Released": "2021"
+  },
+  "codename": "alioth",
+  "status": "preliminary",
+  "status_label": "Preliminary work",
+  "summary": "Next primary target; substantial development remains."
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://project-revayra.github.io/sitemap.xml

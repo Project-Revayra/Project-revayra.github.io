@@ -1,0 +1,15 @@
+{
+  "name": "Samsung Galaxy Z Fold3",
+  "specifications": {
+    "Codename": "q2q",
+    "Processor": "Snapdragon 888",
+    "Platform": "SM8350",
+    "Graphics": "Adreno 660",
+    "Display": "7.6-inch inner AMOLED",
+    "Released": "2021"
+  },
+  "codename": "q2q",
+  "status": "research",
+  "status_label": "Long-term research",
+  "summary": "Research into foldable and dual-display support."
+}

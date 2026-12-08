@@ -1,0 +1,192 @@
+[
+  {
+    "feature": "Boot / UFS",
+    "status": "Working",
+    "description": "EDK2, rEFInd and GRUB boot Fedora from internal ext4 storage.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Display / touchscreen",
+    "status": "Working",
+    "description": "On-device KDE and touch input; more tuning planned.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "GPU acceleration",
+    "status": "Working",
+    "description": "Mesa Freedreno FD540 and native MSM DRM; scaling needs refinement.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "KDE Plasma",
+    "status": "Working",
+    "description": "Desktop running; responsiveness is being refined.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Wi-Fi",
+    "status": "Experimental",
+    "description": "Split A-MSDU receive-path fix passed sustained tests in an experimental build; 93 Mbps download reported.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Bluetooth",
+    "status": "Working",
+    "description": "Earlier maintainer-reported operation; full feature coverage not completed.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "USB peripheral / networking",
+    "status": "Experimental",
+    "description": "PC charging and Ethernet gadget SSH restored after host testing.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "USB OTG / role switching",
+    "status": "Experimental",
+    "description": "Native VBUS boost and host accessory enumeration, no reboot in tested workflow.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Powered USB docking",
+    "status": "Experimental",
+    "description": "Keyboard and mouse while charging in a tested dock; a later reinsertion caused a lockout, and recovery needs further validation.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Charging / battery",
+    "status": "Experimental",
+    "description": "Conservative 500 mA sink ceiling is the preference; full safety characterization incomplete.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Internal speaker audio",
+    "status": "Experimental",
+    "description": "Audible TFA9888 bypass with conservative per-channel limits; complete factory DSP protection not established.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Haptics",
+    "status": "Experimental",
+    "description": "Controlled PMI8998 LRA pulses observed; integration and intensity persistence need validation.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Accelerometer / rotation",
+    "status": "Working",
+    "description": "KDE automatic rotation works; responsiveness is a future optimization target.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "H.264 playback",
+    "status": "Working",
+    "description": "Dragon Player rendered video after codec integration; hardware decode not established.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Modem / QRTR",
+    "status": "Partial",
+    "description": "Intermittent startup watchdog recovery needs investigation.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Calls / SMS / mobile data",
+    "status": "Unverified",
+    "description": "No cellular support claim.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Suspend / deep sleep",
+    "status": "Unverified",
+    "description": "Reliable suspend/resume and measured consumption still needed.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Cameras / GPS / NFC",
+    "status": "Unverified",
+    "description": "No Revayra compatibility claim.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  },
+  {
+    "feature": "Other sensors / LEDs",
+    "status": "Unverified",
+    "description": "Notification LEDs and capacitive lighting remain unverified; haptics have been demonstrated in an experimental build.",
+    "configuration": "Maintainer-reported development builds",
+    "limitations": "See description and engineering notes",
+    "evidence": "Maintainer-provided baseline",
+    "baseline_date": "2026-12-08",
+    "last_verified": null
+  }
+]

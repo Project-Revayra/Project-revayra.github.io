@@ -1,0 +1,65 @@
+[
+  {
+    "feature": "Native boot / storage",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "Display / touch",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "Graphics",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "Wi-Fi / Bluetooth",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "Audio",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "USB-C / charging",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  },
+  {
+    "feature": "Suspend / telephony",
+    "status": "Unverified",
+    "description": "",
+    "last_verified": null,
+    "configuration": "Not independently verified",
+    "limitations": "See description and engineering notes",
+    "evidence": ""
+  }
+]
