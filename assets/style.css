@@ -4,3 +4,5 @@
 h1{font-size:clamp(1.9rem,3vw,2.7rem)}
 .hero{padding:40px 0}.hero-grid{grid-template-columns:1.35fr .65fr;gap:35px}.hero figure{max-width:330px;justify-self:end}.hero p{font-size:1.05rem}.tile{border-radius:0}.page-head{padding:26px 0}.site-header{border-top:4px solid var(--green)}
 @media(max-width:640px){.hero-grid{grid-template-columns:1fr}.hero figure{justify-self:start;max-width:230px}.hero{padding:28px 0}}
+.article{min-width:0}
+.article code,.specs dd{overflow-wrap:anywhere}

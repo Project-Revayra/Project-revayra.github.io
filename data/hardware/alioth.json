@@ -1,65 +1,252 @@
 [
   {
-    "feature": "Native boot / storage",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "Native boot, desktop and UFS",
+    "status": "Working",
+    "description": "Stock Android ABL boots native ARM64 Linux from a stock-style boot image. Fedora KDE runs from internal UFS. EDK2 is unnecessary.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Physical boot and storage observations",
+    "evidence_url": "../docs/alioth-bring-up.html#boot"
   },
   {
-    "feature": "Display / touch",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "Touchscreen",
+    "status": "Working",
+    "description": "Touch input works on the tested panel. Automatic rotation is still in development.",
+    "last_verified": "2026-12-12",
+    "configuration": "diagnostic boot with GPU enabled",
+    "evidence": "Input and display bring-up",
+    "evidence_url": "../docs/alioth-bring-up.html#graphics"
   },
   {
-    "feature": "Graphics",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "AMOLED and refresh rates",
+    "status": "Working",
+    "description": "Native 1080 × 2400 display at 90 Hz and 120 Hz. Both modes were used during power testing.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "KDE display and battery measurements",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
   },
   {
-    "feature": "Wi-Fi / Bluetooth",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "60 Hz display mode",
+    "status": "Not working",
+    "description": "The current Linux display configuration exposes 90 Hz and 120 Hz only.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "KDE mode listing",
+    "evidence_url": "../docs/alioth-bring-up.html#graphics"
   },
   {
-    "feature": "Audio",
+    "feature": "Automatic brightness, HDR and variable refresh rate",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "These display features are outside the demonstrated configuration."
   },
   {
-    "feature": "USB-C / charging",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "Adreno 650 and OpenGL",
+    "status": "Working",
+    "description": "MSM DRM exposes a GPU render node. KDE uses Mesa Freedreno for hardware rendering. OpenGL ES 3.2 and a physical KMS cube run were reported.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "GPU test scope and limitations",
+    "evidence_url": "../docs/alioth-bring-up.html#graphics"
   },
   {
-    "feature": "Suspend / telephony",
+    "feature": "Vulkan through Turnip",
+    "status": "Partial",
+    "description": "Vulkan initialization and real GPU buffer copies work. Broader application compatibility and gaming remain unverified.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 / V7A",
+    "evidence": "Turnip buffer-copy playback and decode tests",
+    "evidence_url": "../docs/alioth-bring-up.html#video"
+  },
+  {
+    "feature": "USB device mode and development access",
+    "status": "Working",
+    "description": "USB peripheral mode supplies a USB Ethernet gadget with SSH access for development.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Physical USB development link",
+    "evidence_url": "../docs/alioth-bring-up.html#usb"
+  },
+  {
+    "feature": "USB OTG host",
+    "status": "Partial",
+    "description": "Host mode was demonstrated. Powered docking and seamless transitions between host, external charging and peripheral mode require further testing.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "USB role test scope",
+    "evidence_url": "../docs/alioth-bring-up.html#usb"
+  },
+  {
+    "feature": "Wi-Fi",
+    "status": "Working",
+    "description": "Native ath11k PCIe networking works on QCA6390. KDE has occasionally indicated limited connectivity while networking worked. Power saving is disabled in this configuration.",
+    "last_verified": "2026-12-12",
+    "configuration": "Fedora 45 wireless bring-up",
+    "evidence": "Connectivity and wireless diagnostics",
+    "evidence_url": "../docs/alioth-bring-up.html#wireless"
+  },
+  {
+    "feature": "Bluetooth",
+    "status": "Partial",
+    "description": "Controller initialization and scanning work. Pairing, Bluetooth audio and broader peripheral compatibility remain unverified.",
+    "last_verified": "2026-12-12",
+    "configuration": "Fedora 45 wireless bring-up",
+    "evidence": "Controller bring-up",
+    "evidence_url": "../docs/alioth-bring-up.html#wireless"
+  },
+  {
+    "feature": "Qualcomm ADSP",
+    "status": "Working",
+    "description": "The audio DSP firmware boots with the corrected device tree for the tested Global hardware.",
+    "last_verified": "2026-12-12",
+    "configuration": "diagnostic boot with GPU enabled",
+    "evidence": "ADSP boot after reserved-memory correction",
+    "evidence_url": "../docs/alioth-bring-up.html#boot"
+  },
+  {
+    "feature": "Internal speakers and DSP protection",
+    "status": "Experimental",
+    "description": "Both speaker paths play at very low volume. The amplifiers use deliberately conservative settings while full factory DSP speaker protection and volume work are still pending.",
+    "last_verified": "2026-12-12",
+    "configuration": "audio V5A / Fedora 45",
+    "evidence": "Audio routing diagnostics and maintainer playback observation",
+    "evidence_url": "../docs/alioth-bring-up.html#audio"
+  },
+  {
+    "feature": "Battery reporting",
+    "status": "Working",
+    "description": "The fuel gauge exposes battery percentage, voltage, current and temperature. Readings were collected on battery power and have yet to be verified against external instrumentation.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Fuel-gauge samples",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
+  },
+  {
+    "feature": "USB charging",
+    "status": "Partial",
+    "description": "Basic USB charging is very slow. The driver reports a conservative 500 mA maximum constant charge current. Fast charging is unimplemented and unverified.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Charge status and reported current limit",
+    "evidence_url": "../docs/alioth-bring-up.html#usb"
+  },
+  {
+    "feature": "CPU frequency and idle",
+    "status": "Working",
+    "description": "Frequency scaling works across all three policies. All eight cores entered their exposed idle states in the screen-off test.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "CPU policy and idle residency observations",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
+  },
+  {
+    "feature": "GPU frequency and runtime power management",
+    "status": "Working",
+    "description": "GPU scaling covers 305–670 MHz. Automatic runtime suspension was observed.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "GPU frequency and runtime status",
+    "evidence_url": "../docs/alioth-bring-up.html#graphics"
+  },
+  {
+    "feature": "Iris and UFS runtime power management",
+    "status": "Working",
+    "description": "The video accelerator and internal UFS storage were reported runtime-suspended during idle sampling.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Runtime status and power-domain observations",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
+  },
+  {
+    "feature": "Thermal sensors and cooling devices",
+    "status": "Working",
+    "description": "Linux exposes thermal sensor readings and registers CPU and GPU cooling devices. Sustained-load thermal validation is outside this test.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Thermal status observations",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
+  },
+  {
+    "feature": "H.264 encoding and decoding",
+    "status": "Working",
+    "description": "The native Iris V4L2 encoder-to-decoder smoke test completed with 60 NV12 frames at 640 × 384 and 30 FPS.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 / V7A",
+    "evidence": "V4L2 round-trip smoke test",
+    "evidence_url": "../docs/alioth-bring-up.html#video"
+  },
+  {
+    "feature": "VP9 hardware decoding",
+    "status": "Working",
+    "description": "Native Iris V4L2 decoding matched the software reference for all 3,600 visible frames in the tested 1080p60 VP9 Profile 0 clip.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 / V7A",
+    "evidence": "Per-plane comparison of native decode",
+    "evidence_url": "../docs/alioth-bring-up.html#video"
+  },
+  {
+    "feature": "MPV VA-API hardware playback",
+    "status": "Experimental",
+    "description": "The dedicated Revayra MPV launcher uses the Iris VA-API backend and Vulkan buffer copies for sustained 1080p60 VP9 on Wayland.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 / V7A",
+    "evidence": "Timed playback results",
+    "evidence_url": "../docs/alioth-bring-up.html#video-benchmark"
+  },
+  {
+    "feature": "Browser hardware video decoding",
+    "status": "Not working",
+    "description": "Firefox hardware decoding is unresolved in the tested setup. DMA heap access in its RDD sandbox remains a blocker. Other browser configurations remain unverified.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 / V7A",
+    "evidence": "Browser integration limitations",
+    "evidence_url": "../docs/alioth-bring-up.html#video"
+  },
+  {
+    "feature": "HEVC, 10-bit and 4K video",
     "status": "Unverified",
-    "description": "",
+    "description": "The tested video configuration has no published validation for these formats or resolutions."
+  },
+  {
+    "feature": "Accelerometer, gyroscope and automatic rotation",
+    "status": "In development",
+    "description": "The immediate goal is accelerometer readings and KDE rotation. No sensor measurements or automatic rotation have been demonstrated.",
     "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "configuration": null,
+    "evidence": "Sensor bring-up baseline",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "SLPI, FastRPC and sensor userspace",
+    "status": "In development",
+    "description": "Work covers the sensor DSP, registry and calibration, HexagonRPC daemon, libssc and SSC-enabled iio-sensor-proxy. The SLPI node remains disabled while userspace is prepared.",
+    "last_verified": null,
+    "configuration": null,
+    "evidence": "Current sensor integration scope",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Deep SoC sleep and full suspend/resume",
+    "status": "Partial",
+    "description": "Individual hardware runtime suspend works. Deeper SoC sleep was not entered while awake during the screen-off test. Full system suspend/resume and deep standby power remain unverified.",
+    "last_verified": "2026-12-13",
+    "configuration": "Fedora 45 KDE / V7A",
+    "evidence": "Screen-off runtime and residency observations",
+    "evidence_url": "../docs/alioth-bring-up.html#power"
+  },
+  {
+    "feature": "Microphone, haptics, fingerprint and cameras",
+    "status": "Unverified",
+    "description": "Microphone capture, vibration, fingerprint and camera operation still need physical testing."
+  },
+  {
+    "feature": "Ambient light, proximity and magnetometer",
+    "status": "Unverified",
+    "description": "Sensor support is outside the results available for this build."
+  },
+  {
+    "feature": "Cellular and GNSS",
+    "status": "Unverified",
+    "description": "Modem operation, mobile data, SMS, voice calls and GPS/GNSS still need physical testing on Revayra."
   }
 ]

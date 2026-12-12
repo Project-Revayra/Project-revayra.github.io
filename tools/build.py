@@ -53,13 +53,25 @@ def build(output):
         device_path = ROOT / 'data/devices' / (path.stem + '.json')
         if path.parent.name == 'devices' and device_path.exists():
             device = load('data/devices/' + path.stem + '.json')
+            status = '<span class="status {}">{}</span>'.format(
+                esc(device['status']), esc(device['status_label'])
+            )
             specs = '<dl class="specs">' + ''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(esc(k),esc(v)) for k,v in device['specifications'].items()) + '</dl>'
             rows = load('data/hardware/' + path.stem + '.json')
             table = '<div class="table-wrap"><table><thead><tr><th>Subsystem</th><th>Status</th><th>Evidence / limitations</th></tr></thead><tbody>'
             for row in rows:
-                table += '<tr><td>{}</td><td>{}</td><td>{}</td></tr>'.format(esc(row['feature']),esc(row['status']),esc(row['description']))
+                description = esc(row['description'])
+                if row.get('evidence_url'):
+                    description += ' <a href="{}">{}</a>.'.format(esc(row['evidence_url']), esc(row['evidence']))
+                    if row['last_verified']:
+                        description += ' <time datetime="{0}">{0}</time> · {1}.'.format(
+                            esc(row['last_verified']), esc(row['configuration'])
+                        )
+                table += '<tr><td>{}</td><td>{}</td><td>{}</td></tr>'.format(
+                    esc(row['feature']), esc(row['status']), description
+                )
             table += '</tbody></table></div>'
-            body = body.replace('{{specifications}}',specs).replace('{{hardware}}',table)
+            body = body.replace('{{device_status}}',status).replace('{{specifications}}',specs).replace('{{hardware}}',table)
         content = template.replace('{{title}}',esc(page['title'])).replace('{{prefix}}',prefix).replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/'+str(path))).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}',prefix))
         target=output / path
         target.parent.mkdir(parents=True,exist_ok=True)
