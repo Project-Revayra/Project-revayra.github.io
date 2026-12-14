@@ -9,6 +9,15 @@
     "evidence_url": "../docs/alioth-bring-up.html#boot"
   },
   {
+    "feature": "Multicore stability",
+    "status": "Experimental",
+    "description": "Multiple CPUs stalled with default THP. One trial with automatic THP disabled reached 26m 05s before an intentional stop. Root cause unresolved.",
+    "last_verified": "2026-12-14",
+    "configuration": "Fedora 45 KDE / V5-DIAG",
+    "evidence": "V5 observations",
+    "evidence_url": "../news/alioth-v5-stability.html#comparison"
+  },
+  {
     "feature": "Touchscreen",
     "status": "Working",
     "description": "Touch input works on the tested panel. Automatic rotation is still in development.",
@@ -43,11 +52,11 @@
   {
     "feature": "Adreno 650 and OpenGL",
     "status": "Working",
-    "description": "MSM DRM exposes a GPU render node. KDE uses Mesa Freedreno for hardware rendering. OpenGL ES 3.2 and a physical KMS cube run were reported.",
-    "last_verified": "2026-12-13",
-    "configuration": "Fedora 45 KDE / V7A",
-    "evidence": "GPU test scope and limitations",
-    "evidence_url": "../docs/alioth-bring-up.html#graphics"
+    "description": "MSM DRM exposes a GPU render node. KDE uses Mesa Freedreno for hardware rendering. OpenGL ES 3.2 and a physical KMS cube run were reported. The longer run logged 445,849 GPU submissions and an equal retirement count.",
+    "last_verified": "2026-12-14",
+    "configuration": "Fedora 45 KDE / V5-DIAG",
+    "evidence": "V5 observations",
+    "evidence_url": "../news/alioth-v5-stability.html#workload"
   },
   {
     "feature": "Vulkan through Turnip",
@@ -105,12 +114,12 @@
   },
   {
     "feature": "Internal speakers and DSP protection",
-    "status": "Experimental",
-    "description": "Both speaker paths play at very low volume. The amplifiers use deliberately conservative settings while full factory DSP speaker protection and volume work are still pending.",
-    "last_verified": "2026-12-12",
-    "configuration": "audio V5A / Fedora 45",
-    "evidence": "Audio routing diagnostics and maintainer playback observation",
-    "evidence_url": "../docs/alioth-bring-up.html#audio"
+    "status": "Disabled",
+    "description": "Both internal amplifiers are disabled pending validated speaker protection. Earlier experimental playback does not establish safe operation.",
+    "last_verified": "2026-12-14",
+    "configuration": "Fedora 45 KDE / V5-DIAG",
+    "evidence": "V5 observations",
+    "evidence_url": "../news/alioth-v5-stability.html#limits"
   },
   {
     "feature": "Battery reporting",
@@ -132,12 +141,12 @@
   },
   {
     "feature": "CPU frequency and idle",
-    "status": "Working",
-    "description": "Frequency scaling works across all three policies. All eight cores entered their exposed idle states in the screen-off test.",
-    "last_verified": "2026-12-13",
-    "configuration": "Fedora 45 KDE / V7A",
-    "evidence": "CPU policy and idle residency observations",
-    "evidence_url": "../docs/alioth-bring-up.html#power"
+    "status": "Partial",
+    "description": "All eight CPUs, schedutil and deeper CPU idle states remained active. EPSS warnings persist at the original frequency limits.",
+    "last_verified": "2026-12-14",
+    "configuration": "Fedora 45 KDE / V5-DIAG",
+    "evidence": "V5 observations",
+    "evidence_url": "../news/alioth-v5-stability.html#workload"
   },
   {
     "feature": "GPU frequency and runtime power management",
@@ -160,11 +169,11 @@
   {
     "feature": "Thermal sensors and cooling devices",
     "status": "Working",
-    "description": "Linux exposes thermal sensor readings and registers CPU and GPU cooling devices. Sustained-load thermal validation is outside this test.",
-    "last_verified": "2026-12-13",
-    "configuration": "Fedora 45 KDE / V7A",
-    "evidence": "Thermal status observations",
-    "evidence_url": "../docs/alioth-bring-up.html#power"
+    "description": "CPU sensors peaked at 66.7 °C and 83.0 °C across two different workloads. Sustained thermal behavior needs further validation.",
+    "last_verified": "2026-12-14",
+    "configuration": "Fedora 45 KDE / V5-DIAG",
+    "evidence": "V5 observations",
+    "evidence_url": "../news/alioth-v5-stability.html#limits"
   },
   {
     "feature": "H.264 encoding and decoding",

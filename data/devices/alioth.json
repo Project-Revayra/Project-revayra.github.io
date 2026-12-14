@@ -9,12 +9,12 @@
     "Tested refresh rates": "90 Hz and 120 Hz",
     "Tested hardware": "Global, 8 GB RAM / 256 GB UFS",
     "Operating system": "Fedora Linux 45 ARM64 with KDE Plasma",
-    "Development kernel": "7.3.8-alioth-revayra-video-v7a+",
+    "Development kernel": "7.3.8-alioth-revayra-v5-diag",
     "Bootloader": "Stock Android bootloader (ABL), no EDK2 UEFI required",
     "Released": "2021"
   },
   "codename": "alioth",
   "status": "active",
-  "status_label": "Active development — Fedora KDE booting on physical hardware",
-  "summary": "Native Fedora ARM64 with Adreno 650 acceleration, Wi-Fi and experimental 1080p60 hardware video playback on a Global Poco F3."
+  "status_label": "Active development · Stability testing",
+  "summary": "Fedora 45 KDE with Adreno 650 acceleration. A V5 trial reached 26 minutes without a freeze with automatic huge pages disabled. Multicore lockups remain under investigation."
 }
