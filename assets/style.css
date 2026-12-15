@@ -20,3 +20,11 @@ h1{font-size:clamp(1.9rem,3vw,2.7rem)}
 .v5-plot>div:first-of-type .v5-track span{background:var(--muted)}
 .v5-report th[scope=row]{font-weight:500;background:var(--paper);color:var(--ink);text-transform:none;letter-spacing:normal}
 @media(max-width:480px){.v5-plot>div{grid-template-columns:1fr auto}.v5-track{grid-row:2;grid-column:1/-1}.v5-report table{min-width:0;font-size:.82rem}.v5-report td,.v5-report th{padding:8px;overflow-wrap:normal}}
+
+.audio-path{margin:1.5rem 0;padding:1rem;background:var(--soft);border:1px solid var(--line);border-radius:5px}
+.audio-path figcaption{font-weight:700;color:var(--dark);margin-bottom:.75rem}
+.audio-path ol,.audio-path ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.audio-path ol li,.audio-path ul li{background:var(--paper);border:1px solid var(--line);padding:.5rem .75rem;margin:0}
+.audio-path ol li+li::before{content:"↓";color:var(--green);margin-right:.5rem}
+.audio-path ul{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.45rem}
+@media(max-width:480px){.audio-path ul{grid-template-columns:1fr}}
