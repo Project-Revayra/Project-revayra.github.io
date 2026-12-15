@@ -2,20 +2,20 @@
   {
     "feature": "Native boot, desktop and UFS",
     "status": "Working",
-    "description": "Stock Android ABL boots native ARM64 Linux from a stock-style boot image. Fedora KDE runs from internal UFS. EDK2 is unnecessary.",
-    "last_verified": "2026-12-13",
-    "configuration": "Fedora 45 KDE / V7A",
-    "evidence": "Physical boot and storage observations",
-    "evidence_url": "../docs/alioth-bring-up.html#boot"
+    "description": "The stock Android bootloader starts Fedora 45 ARM64 with KDE Plasma from internal UFS without an EDK2 stage. Temporary Audio V6 boot also worked on the Global test unit.",
+    "last_verified": "2026-12-15",
+    "configuration": "Fedora 45 KDE / temporary Audio V6",
+    "evidence": "Native boot and the latest physical trial",
+    "evidence_url": "../news/alioth-audio.html"
   },
   {
     "feature": "Multicore stability",
     "status": "Experimental",
-    "description": "Multiple CPUs stalled with default THP. One trial with automatic THP disabled reached 26m 05s before an intentional stop. Root cause unresolved.",
-    "last_verified": "2026-12-14",
-    "configuration": "Fedora 45 KDE / V5-DIAG",
-    "evidence": "V5 observations",
-    "evidence_url": "../news/alioth-v5-stability.html#comparison"
+    "description": "Improved in short trials. With automatic THP disabled, the phone stayed responsive for about 26 minutes of active testing and two hours of idle operation. The original root cause and long-term stability remain unverified.",
+    "last_verified": "2026-12-15",
+    "configuration": "Fedora 45 KDE / V5-DIAG with automatic THP disabled",
+    "evidence": "December 14–15 stability observations",
+    "evidence_url": "../news/alioth-audio.html#stability"
   },
   {
     "feature": "Touchscreen",
@@ -113,13 +113,22 @@
     "evidence_url": "../docs/alioth-bring-up.html#boot"
   },
   {
-    "feature": "Internal speakers and DSP protection",
-    "status": "Disabled",
-    "description": "Both internal amplifiers are disabled pending validated speaker protection. Earlier experimental playback does not establish safe operation.",
-    "last_verified": "2026-12-14",
-    "configuration": "Fedora 45 KDE / V5-DIAG",
-    "evidence": "V5 observations",
-    "evidence_url": "../news/alioth-v5-stability.html#limits"
+    "feature": "Internal stereo audio",
+    "status": "Experimental",
+    "description": "The maintainer verified stereo music and tuned both speakers on the Global unit. Independent kernel gain limits and per-channel filters are active. Factory-equivalent protection is absent.",
+    "last_verified": "2026-12-15",
+    "configuration": "Fedora 45 KDE / temporary Audio V6",
+    "evidence": "Physical listening and tuning",
+    "evidence_url": "../news/alioth-audio.html#tuning"
+  },
+  {
+    "feature": "Automatic desktop audio initialization",
+    "status": "Offline-tested",
+    "description": "Audio V7 validates the stereo graph and applies a 25% starting volume. Physical startup and suspend/resume still require testing.",
+    "last_verified": "2026-12-15",
+    "configuration": "Audio V7 / virtual PipeWire sink",
+    "evidence": "Offline startup and recovery tests",
+    "evidence_url": "../news/alioth-audio.html#desktop"
   },
   {
     "feature": "Battery reporting",
@@ -186,8 +195,8 @@
   },
   {
     "feature": "VP9 hardware decoding",
-    "status": "Working",
-    "description": "Native Iris V4L2 decoding matched the software reference for all 3,600 visible frames in the tested 1080p60 VP9 Profile 0 clip.",
+    "status": "Experimental",
+    "description": "Native Iris V4L2 decoded the tested 1080p60 VP9 Profile 0 clip and matched all 3,600 visible reference frames. Broader VP9 compatibility remains unverified.",
     "last_verified": "2026-12-13",
     "configuration": "Fedora 45 / V7A",
     "evidence": "Per-plane comparison of native decode",
@@ -203,13 +212,22 @@
     "evidence_url": "../docs/alioth-bring-up.html#video-benchmark"
   },
   {
-    "feature": "Browser hardware video decoding",
-    "status": "Not working",
-    "description": "Firefox hardware decoding is unresolved in the tested setup. DMA heap access in its RDD sandbox remains a blocker. Other browser configurations remain unverified.",
+    "feature": "Firefox hardware video decoding",
+    "status": "Unresolved",
+    "description": "Firefox hardware decoding remains unresolved in the tested setup. RDD sandbox DMA heap access was a blocker during bring-up. Native Iris and dedicated MPV results cover separate paths.",
     "last_verified": "2026-12-13",
     "configuration": "Fedora 45 / V7A",
     "evidence": "Browser integration limitations",
     "evidence_url": "../docs/alioth-bring-up.html#video"
+  },
+  {
+    "feature": "YouTube playback in Firefox",
+    "status": "Partial",
+    "description": "Playback still encounters errors. Firefox and KDE remained responsive after the error during testing.",
+    "last_verified": "2026-12-15",
+    "configuration": "Fedora 45 KDE / THP-disabled development testing",
+    "evidence": "Browser and desktop observations",
+    "evidence_url": "../news/alioth-audio.html#stability"
   },
   {
     "feature": "HEVC, 10-bit and 4K video",
