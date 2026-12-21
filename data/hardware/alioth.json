@@ -325,9 +325,27 @@
     "evidence_url": "../docs/alioth-bring-up.html#audio"
   },
   {
-    "feature": "Haptics, fingerprint and cameras",
+    "feature": "Haptics",
+    "status": "Working",
+    "description": "Haptic feedback was reported working on the tested unit. Longer patterns and sustained use remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical haptics test",
+    "evidence_url": "../docs/alioth-bring-up.html#haptics-flash"
+  },
+  {
+    "feature": "LED flash",
+    "status": "Working",
+    "description": "The LED flash was reported working on the tested unit. Camera capture and automatic flash behavior remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical flash test",
+    "evidence_url": "../docs/alioth-bring-up.html#haptics-flash"
+  },
+  {
+    "feature": "Fingerprint and cameras",
     "status": "Unverified",
-    "description": "Vibration, fingerprint and camera operation still need physical testing."
+    "description": "Fingerprint and camera operation still need physical testing."
   },
   {
     "feature": "Proximity sensor",
