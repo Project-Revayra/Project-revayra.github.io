@@ -1,65 +1,81 @@
 [
   {
-    "feature": "Native boot / storage",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "feature": "Early bring-up and UFS",
+    "status": "Experimental",
+    "description": "A limited early configuration worked with UFS enabled but without ACPI or USB support. This was not a complete desktop or installable port.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported bring-up attempt",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "EDK2 Mu silicon port",
+    "status": "Experimental",
+    "description": "An EDK2 Mu silicon port was attempted as part of early firmware work. No usable firmware or Linux boot path has been demonstrated.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported early experiment",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "Android bootloader Linux boot",
+    "status": "Not working",
+    "description": "Trying to boot Linux through the Android bootloader did not succeed.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported early experiment",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "ACPI / power management",
+    "status": "Not working",
+    "description": "Attempting to port ACPI to the device caused the phone to freeze completely. Power management support remains unavailable.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported ACPI port attempt",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "USB",
+    "status": "Not working",
+    "description": "The limited working configuration ran without USB support; no working USB path has been demonstrated.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported bring-up scope",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "Linux 7.3.8 kernel port",
+    "status": "Not working",
+    "description": "An attempt to port and boot a Linux 7.3.8 kernel did not succeed.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported early experiment; exact build not published",
+    "evidence": "Maintainer-reported kernel boot attempt",
+    "evidence_url": "../devices/avalon.html#bring-up"
   },
   {
     "feature": "Display / touch",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "No validated display or touch support has been demonstrated."
   },
   {
     "feature": "Graphics",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "No validated graphics support has been demonstrated."
   },
   {
     "feature": "Wi-Fi / Bluetooth",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "No validated wireless support has been demonstrated."
   },
   {
     "feature": "Audio",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
-  },
-  {
-    "feature": "USB-C / charging",
-    "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "No validated audio support has been demonstrated."
   },
   {
     "feature": "Suspend / telephony",
     "status": "Unverified",
-    "description": "",
-    "last_verified": null,
-    "configuration": "Not independently verified",
-    "limitations": "See description and engineering notes",
-    "evidence": ""
+    "description": "No validated suspend or telephony support has been demonstrated."
   }
 ]
