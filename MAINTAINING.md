@@ -17,7 +17,7 @@ Open http://localhost:8000/. For an isolated build use `python3 tools/build.py -
 ## Content
 
 * Change a device's specifications in `data/devices/<codename>.json` and its compatibility rows in `data/hardware/<codename>.json`. Include the actual test date, build, evidence and limitations; do not infer integration into a default build. Rebuild after editing.
-* `content/pages/*.json` holds page titles and HTML content. A device's `{{specifications}}` and `{{hardware}}` placeholders insert the data. Shared site navigation is in `data/project.json`; shared layout is in `templates/`.
+* `content/pages/*.json` holds each page's `path`, `title`, `description` and HTML `body`. The description is used for the meta description and social preview tags, and the validator requires one. A device's `{{specifications}}` and `{{hardware}}` placeholders insert the data. Shared site navigation is in `data/project.json`; shared layout is in `templates/`.
 * To add a device, create its specification and hardware JSON files, create a device page source with the placeholders, and add its codename to `device_order` in `data/project.json`. The first three devices also appear on the homepage. Rebuild and validate. Use an existing page as a starting point.
 * Add development milestones and news in the appropriate `content/pages/news__*.json` source, and link them from the news index. Record only dates supported by evidence.
 * Documentation lives in `content/pages/docs__*.json` or `content/docs/*.md` (headings and paragraphs only). Add a source with a unique public `path`, and add a link from the documentation index. Avoid untested flashing instructions.

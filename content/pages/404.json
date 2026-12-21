@@ -1,5 +1,6 @@
 {
   "path": "404.html",
   "title": "Page not found | Project Revayra",
+  "description": "Page not found on the Project Revayra website. Return to the homepage to find device status, development news and documentation.",
   "body": "<div class=\"page-head\"><div class=\"wrap\"><h1>Page not found</h1><p>The address may have changed.</p></div></div><div class=\"wrap page-body\"><p><a class=\"btn\" href=\"/\">Return to the homepage</a></p></div>"
 }

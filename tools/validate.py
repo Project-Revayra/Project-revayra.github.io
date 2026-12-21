@@ -18,8 +18,12 @@ def main(root):
  errors=[]; pages={}
  for f in root.rglob('*.html'):
   if '.git' in f.parts or 'templates' in f.parts: continue
-  p=Links();p.feed(f.read_text(encoding='utf-8'));pages[f.resolve()]=p
+  text=f.read_text(encoding='utf-8')
+  p=Links();p.feed(text);pages[f.resolve()]=p
   if len(p.ids)!=len(set(p.ids)):errors.append(f'{f}: duplicate id')
+  if '<meta name="description" content="' not in text: errors.append(f'{f}: missing meta description')
+  if '<meta property="og:title" content="' not in text: errors.append(f'{f}: missing Open Graph title')
+  if '<link rel="canonical" href="https://' not in text: errors.append(f'{f}: missing canonical link')
  for f,p in pages.items():
   for ref in p.refs:
    u=urlsplit(ref)
@@ -43,6 +47,11 @@ def main(root):
   device=json.loads(f.read_text())
   if not all(device.get(k) for k in ('name','codename','specifications','status','summary')) or device.get('codename') != f.stem:errors.append(str(f)+': invalid device metadata')
   if not (ROOT/'data/hardware'/f.name).is_file():errors.append(str(f)+': missing hardware data')
+ for f in (ROOT/'content/pages').glob('*.json'):
+  try:
+   page=json.loads(f.read_text(encoding='utf-8'))
+   if not page.get('description'):errors.append(str(f)+': missing page description')
+  except (OSError, ValueError) as exc: errors.append(str(f)+': invalid page JSON: '+str(exc))
  try:
   tree=ElementTree.parse(root/'sitemap.xml')
   urls=[e.text for e in tree.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]

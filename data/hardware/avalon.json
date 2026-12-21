@@ -1,17 +1,35 @@
 [
   {
-    "feature": "Early bring-up and UFS",
+    "feature": "Mu-Silicium UEFI debug boot",
     "status": "Experimental",
-    "description": "A limited early configuration worked with UFS enabled but without ACPI or USB support. This was not a complete desktop or installable port.",
+    "description": "A debug Mu-Silicium UEFI image was reported to boot on hardware. It preserves inherited display mappings, skips storage/UFS and USB initialization and contains no bootable OS. No image log or photograph is published.",
     "last_verified": "2026-12-21",
-    "configuration": "Maintainer-reported early experiment; exact build not published",
-    "evidence": "Maintainer-reported bring-up attempt",
+    "configuration": "Maintainer-reported early debug image; no live output retained",
+    "evidence": "Maintainer-reported debug boot",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "UFS storage I/O build",
+    "status": "Unverified",
+    "description": "The reported debug firmware boot skipped UFS initialization. A separate experimental I/O image enables UFS and SMMU handling, but has not been hardware-tested; no working storage path has been demonstrated.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported debug boot; I/O image build only",
+    "evidence": "Maintainer-reported bring-up scope",
+    "evidence_url": "../devices/avalon.html#bring-up"
+  },
+  {
+    "feature": "USB",
+    "status": "Unverified",
+    "description": "The reported debug firmware boot skipped USB initialization. A separate experimental I/O image enables USB and SMMU handling, but has not been hardware-tested; no working USB path has been demonstrated.",
+    "last_verified": "2026-12-21",
+    "configuration": "Maintainer-reported debug boot; I/O image build only",
+    "evidence": "Maintainer-reported bring-up scope",
     "evidence_url": "../devices/avalon.html#bring-up"
   },
   {
     "feature": "EDK2 Mu silicon port",
     "status": "Experimental",
-    "description": "An EDK2 Mu silicon port was attempted as part of early firmware work. No usable firmware or Linux boot path has been demonstrated.",
+    "description": "An EDK2 Mu UEFI port was attempted as part of early firmware work. A debug build was reported to boot on hardware; no usable Linux boot path has been demonstrated.",
     "last_verified": "2026-12-21",
     "configuration": "Maintainer-reported early experiment; exact build not published",
     "evidence": "Maintainer-reported early experiment",
@@ -36,15 +54,6 @@
     "evidence_url": "../devices/avalon.html#bring-up"
   },
   {
-    "feature": "USB",
-    "status": "Not working",
-    "description": "The limited working configuration ran without USB support; no working USB path has been demonstrated.",
-    "last_verified": "2026-12-21",
-    "configuration": "Maintainer-reported early experiment; exact build not published",
-    "evidence": "Maintainer-reported bring-up scope",
-    "evidence_url": "../devices/avalon.html#bring-up"
-  },
-  {
     "feature": "Linux 7.3.8 kernel port",
     "status": "Not working",
     "description": "An attempt to port and boot a Linux 7.3.8 kernel did not succeed.",
@@ -56,7 +65,7 @@
   {
     "feature": "Display / touch",
     "status": "Unverified",
-    "description": "No validated display or touch support has been demonstrated."
+    "description": "An inherited display mapping let the debug firmware draw diagnostics, but no cold panel initialization, touch input or Linux display support has been verified."
   },
   {
     "feature": "Graphics",

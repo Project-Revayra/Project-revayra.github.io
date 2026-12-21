@@ -11,5 +11,5 @@
   "codename": "avalon",
   "status": "preliminary",
   "status_label": "Preliminary work · Limited experiments",
-  "summary": "Limited early experiments included an EDK2 Mu silicon port and Linux boot attempts. A UFS-enabled configuration worked without ACPI or USB, but ACPI caused full freezes, booting Linux through the Android bootloader failed and Linux 7.3.8 did not boot."
+  "summary": "Limited early experiments included an EDK2 Mu UEFI port. A debug image was reported to boot on hardware with UFS and USB initialization skipped; a separate experimental I/O image remains unverified. ACPI attempts caused full freezes and native Linux did not boot."
 }
