@@ -345,7 +345,7 @@
   {
     "feature": "Fingerprint and cameras",
     "status": "Unverified",
-    "description": "Fingerprint and camera operation still need physical testing."
+    "description": "No fingerprint or camera capture support is verified on Revayra yet. Documented Alioth hardware and community research make both promising future targets; see the device page future outlook."
   },
   {
     "feature": "Proximity sensor",
@@ -355,6 +355,6 @@
   {
     "feature": "Cellular and GNSS",
     "status": "Unverified",
-    "description": "Modem operation, mobile data, SMS, voice calls and GPS/GNSS still need physical testing on Revayra."
+    "description": "No cellular or GNSS support is verified on Revayra yet. External Alioth modem research makes the SDX55 path a promising future target, but registration, mobile data, SMS, voice calls and GPS/GNSS still need testing on Revayra."
   }
 ]
