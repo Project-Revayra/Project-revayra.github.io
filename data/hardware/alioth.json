@@ -20,7 +20,7 @@
   {
     "feature": "Touchscreen",
     "status": "Working",
-    "description": "Touch input works on the tested panel. Automatic rotation is still in development.",
+    "description": "Touch input works on the tested panel.",
     "last_verified": "2026-12-12",
     "configuration": "diagnostic boot with GPU enabled",
     "evidence": "Input and display bring-up",
@@ -141,11 +141,11 @@
   },
   {
     "feature": "USB charging",
-    "status": "Partial",
-    "description": "Basic USB charging is very slow. The driver reports a conservative 500 mA maximum constant charge current. Fast charging is unimplemented and unverified.",
-    "last_verified": "2026-12-13",
-    "configuration": "Fedora 45 KDE / V7A",
-    "evidence": "Charge status and reported current limit",
+    "status": "Working",
+    "description": "A charging driver was added and the tested Global unit now charges at approximately 10 W. Sustained charging, thermal behavior, fast-charging protocols and broad charger compatibility still need validation; keep to the tested charging configuration.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported charging observation",
     "evidence_url": "../docs/alioth-bring-up.html#usb"
   },
   {
@@ -235,21 +235,75 @@
     "description": "The tested video configuration has no published validation for these formats or resolutions."
   },
   {
-    "feature": "Accelerometer, gyroscope and automatic rotation",
-    "status": "In development",
-    "description": "The immediate goal is accelerometer readings and KDE rotation. No sensor measurements or automatic rotation have been demonstrated.",
-    "last_verified": null,
-    "configuration": null,
-    "evidence": "Sensor bring-up baseline",
+    "feature": "Accelerometer",
+    "status": "Working",
+    "description": "Accelerometer readings work in the tested configuration. Other sensor variants and hardware revisions remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical sensor test",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Gyroscope",
+    "status": "Working",
+    "description": "Gyroscope readings work in the tested configuration. Longer-term stability and calibration remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical sensor test",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Magnetometer",
+    "status": "Working",
+    "description": "Magnetometer readings work in the tested configuration. Compass calibration and accuracy have not been characterized.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical sensor test",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Ambient light sensor",
+    "status": "Working",
+    "description": "Ambient light readings work in the tested configuration. Automatic brightness behavior remains unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported physical sensor test",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Automatic screen rotation",
+    "status": "Working",
+    "description": "Automatic screen rotation is working and has been physically verified on the tested unit. Rotation behavior across all applications and orientations remains untested.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Physical rotation verification",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "Automatic sensor initialization",
+    "status": "Working",
+    "description": "Automatic sensor initialization was verified in the tested configuration. Cold-boot repeatability and longer soak tests still need documentation.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported verification",
+    "evidence_url": "../docs/alioth-bring-up.html#sensors"
+  },
+  {
+    "feature": "SELinux enforcing",
+    "status": "Working",
+    "description": "SELinux remains enforcing and was preserved in the tested configuration. Broader policy coverage and application compatibility remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported configuration check",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "SLPI, FastRPC and sensor userspace",
-    "status": "In development",
-    "description": "Work covers the sensor DSP, registry and calibration, HexagonRPC daemon, libssc and SSC-enabled iio-sensor-proxy. The SLPI node remains disabled while userspace is prepared.",
-    "last_verified": null,
-    "configuration": null,
-    "evidence": "Current sensor integration scope",
+    "status": "Working",
+    "description": "The SLPI sensor DSP, HexagonRPC, libssc and SSC-enabled iio-sensor-proxy path brings up the reported sensors automatically in the tested configuration. Additional sensor paths and longer soak tests remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported sensor stack verification",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
@@ -262,14 +316,23 @@
     "evidence_url": "../docs/alioth-bring-up.html#power"
   },
   {
-    "feature": "Microphone, haptics, fingerprint and cameras",
-    "status": "Unverified",
-    "description": "Microphone capture, vibration, fingerprint and camera operation still need physical testing."
+    "feature": "Microphone",
+    "status": "Working",
+    "description": "Microphone capture support was added and works in the tested configuration. Call audio, secondary capture paths and voice routing remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "evidence": "Maintainer-reported microphone capture",
+    "evidence_url": "../docs/alioth-bring-up.html#audio"
   },
   {
-    "feature": "Ambient light, proximity and magnetometer",
+    "feature": "Haptics, fingerprint and cameras",
     "status": "Unverified",
-    "description": "Sensor support is outside the results available for this build."
+    "description": "Vibration, fingerprint and camera operation still need physical testing."
+  },
+  {
+    "feature": "Proximity sensor",
+    "status": "Unverified",
+    "description": "Proximity sensor operation remains unverified."
   },
   {
     "feature": "Cellular and GNSS",

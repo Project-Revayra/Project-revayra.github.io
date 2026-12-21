@@ -35,9 +35,9 @@
   "device_order": [
     "sagit",
     "alioth",
+    "avalon",
     "a52sxq",
-    "q2q",
-    "avalon"
+    "q2q"
   ],
   "kernel_source": {
     "url": "https://github.com/Project-Revayra/linux-sagit",

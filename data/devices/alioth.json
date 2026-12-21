@@ -16,5 +16,5 @@
   "codename": "alioth",
   "status": "active",
   "status_label": "Active development · Experimental",
-  "summary": "Native Fedora 45 KDE with Adreno 650 acceleration and experimental stereo. Tests with automatic huge pages disabled stayed responsive. YouTube playback errors remain unresolved."
+  "summary": "Native Fedora 45 KDE with Adreno 650 acceleration and experimental stereo. Microphone capture, ~10 W charging and the sensor suite now work on the tested unit; stability and YouTube playback errors remain open."
 }

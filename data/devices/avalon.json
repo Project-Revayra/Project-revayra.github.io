@@ -9,7 +9,7 @@
     "Released": "2024"
   },
   "codename": "avalon",
-  "status": "research",
-  "status_label": "Long-term research",
-  "summary": "A future native Linux research target."
+  "status": "preliminary",
+  "status_label": "Preliminary work · Limited experiments",
+  "summary": "Limited early experiments included an EDK2 Mu silicon port and Linux boot attempts. A UFS-enabled configuration worked without ACPI or USB, but ACPI caused full freezes, booting Linux through the Android bootloader failed and Linux 7.3.8 did not boot."
 }
