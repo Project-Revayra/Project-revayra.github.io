@@ -2,19 +2,19 @@
   {
     "feature": "Native boot, desktop and UFS",
     "status": "Working",
-    "description": "The stock Android bootloader starts Fedora 45 ARM64 with KDE Plasma from internal UFS without an EDK2 stage. Temporary Audio V6 boot also worked on the Global test unit.",
-    "last_verified": "2026-12-15",
-    "configuration": "Fedora 45 KDE / temporary Audio V6",
+    "description": "The stock Android bootloader starts Fedora 45 ARM64 with KDE Plasma from internal UFS without an EDK2 stage. Temporary Sensor V2 and Audio V6 boots also worked on the Global test unit.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
     "evidence": "Native boot and the latest physical trial",
-    "evidence_url": "../news/alioth-audio.html"
+    "evidence_url": "../news/alioth-avalon-update.html"
   },
   {
     "feature": "Multicore stability",
     "status": "Experimental",
-    "description": "Improved in short trials. With automatic THP disabled, the phone stayed responsive for about 26 minutes of active testing and two hours of idle operation. The original root cause and long-term stability remain unverified.",
-    "last_verified": "2026-12-15",
-    "configuration": "Fedora 45 KDE / V5-DIAG with automatic THP disabled",
-    "evidence": "December 14–15 stability observations",
+    "description": "Improved in short trials. With automatic THP disabled, the phone stayed responsive during about 26 minutes of active testing, and a read-only check after nearly two hours of uptime on Sensor V2 found the services healthy. The original root cause and long-term stability remain unverified.",
+    "last_verified": "2026-12-21",
+    "configuration": "Fedora 45 KDE / Sensor V2 with automatic THP disabled",
+    "evidence": "December 14–21 stability observations",
     "evidence_url": "../news/alioth-audio.html#stability"
   },
   {
@@ -237,37 +237,37 @@
   {
     "feature": "Accelerometer",
     "status": "Working",
-    "description": "Accelerometer readings work in the tested configuration. Other sensor variants and hardware revisions remain unverified.",
+    "description": "Accelerometer readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Other sensor variants and hardware revisions remain unverified.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported physical sensor test",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Maintainer-reported sensor test and read-only follow-up",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "Gyroscope",
     "status": "Working",
-    "description": "Gyroscope readings work in the tested configuration. Longer-term stability and calibration remain unverified.",
+    "description": "Gyroscope readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Longer-term stability and calibration remain unverified.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported physical sensor test",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Maintainer-reported sensor test and read-only follow-up",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "Magnetometer",
     "status": "Working",
-    "description": "Magnetometer readings work in the tested configuration. Compass calibration and accuracy have not been characterized.",
+    "description": "Magnetometer readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Compass calibration and accuracy have not been characterized.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported physical sensor test",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Maintainer-reported sensor test and read-only follow-up",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "Ambient light sensor",
     "status": "Working",
-    "description": "Ambient light readings work in the tested configuration. Automatic brightness behavior remains unverified.",
+    "description": "Ambient light readings work in the tested configuration and were confirmed in the same read-only follow-up. Automatic brightness behavior remains unverified.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported physical sensor test",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Maintainer-reported sensor test and read-only follow-up",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
@@ -275,17 +275,17 @@
     "status": "Working",
     "description": "Automatic screen rotation is working and has been physically verified on the tested unit. Rotation behavior across all applications and orientations remains untested.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
     "evidence": "Physical rotation verification",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "Automatic sensor initialization",
     "status": "Working",
-    "description": "Automatic sensor initialization was verified in the tested configuration. Cold-boot repeatability and longer soak tests still need documentation.",
+    "description": "Automatic initialization after a fresh boot and active sensor services after nearly two hours of uptime were verified in the tested Sensor V2 configuration. Suspend/resume and longer soak tests still need documentation.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported verification",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Fresh-boot and read-only follow-up checks",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
@@ -293,17 +293,17 @@
     "status": "Working",
     "description": "SELinux remains enforcing and was preserved in the tested configuration. Broader policy coverage and application compatibility remain unverified.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported configuration check",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Maintainer-reported configuration check and read-only follow-up",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
     "feature": "SLPI, FastRPC and sensor userspace",
     "status": "Working",
-    "description": "The SLPI sensor DSP, HexagonRPC, libssc and SSC-enabled iio-sensor-proxy path brings up the reported sensors automatically in the tested configuration. Additional sensor paths and longer soak tests remain unverified.",
+    "description": "Sensor V2 initializes the SLPI sensor stack automatically in the tested configuration. A follow-up read-only check confirmed active services and live accelerometer, gyroscope, magnetometer and light samples with no sensor-related kernel or SELinux errors. Suspend/resume, DSP re-enumeration and longer soak tests remain unverified.",
     "last_verified": "2026-12-21",
-    "configuration": "Fedora 45 KDE development build (maintainer-reported)",
-    "evidence": "Maintainer-reported sensor stack verification",
+    "configuration": "Fedora 45 KDE / 7.3.8-alioth-revayra-sensor-v2",
+    "evidence": "Sensor V2 fresh-boot and read-only follow-up checks",
     "evidence_url": "../docs/alioth-bring-up.html#sensors"
   },
   {
