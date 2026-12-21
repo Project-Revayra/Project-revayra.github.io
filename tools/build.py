@@ -8,6 +8,7 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DESCRIPTION = 'Independent native Linux development for smartphones.'
 
 def load(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8'))
@@ -72,7 +73,8 @@ def build(output):
                 )
             table += '</tbody></table></div>'
             body = body.replace('{{device_status}}',status).replace('{{specifications}}',specs).replace('{{hardware}}',table)
-        content = template.replace('{{title}}',esc(page['title'])).replace('{{prefix}}',prefix).replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/'+str(path))).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}',prefix))
+        description = esc(page.get('description') or DEFAULT_DESCRIPTION)
+        content = template.replace('{{title}}',esc(page['title'])).replace('{{description}}',description).replace('{{prefix}}',prefix).replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/'+str(path))).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}',prefix))
         target=output / path
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(content,encoding='utf-8')
@@ -95,7 +97,8 @@ def build(output):
         flush()
         body = '<div class="page-head"><div class="wrap"><p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Documentation</a></p><h1>' + esc(title) + '</h1></div></div><div class="wrap page-body"><article class="article">' + ''.join(blocks) + '</article></div>'
         nav = ''.join('<a href="../{}">{}</a>'.format(esc(url),esc(label)) for label,url in project['navigation'])
-        content = template.replace('{{title}}',esc(title + ' | Project Revayra')).replace('{{prefix}}','../').replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/docs/'+source.stem+'.html')).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}','../'))
+        description = esc('Documentation for Project Revayra: ' + title + '.')
+        content = template.replace('{{title}}',esc(title + ' | Project Revayra')).replace('{{description}}',description).replace('{{prefix}}','../').replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/docs/'+source.stem+'.html')).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}','../'))
         path='docs/' + source.stem + '.html'
         (output / path).parent.mkdir(parents=True,exist_ok=True)
         (output / path).write_text(content,encoding='utf-8')
