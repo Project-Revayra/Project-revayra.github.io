@@ -345,16 +345,88 @@
   {
     "feature": "Fingerprint and cameras",
     "status": "Unverified",
-    "description": "No fingerprint or camera capture support is verified on Revayra yet. Documented Alioth hardware and community research make both promising future targets; see the device page future outlook."
+    "description": "Fingerprint and camera integration are under development. Physical fingerprint authentication and camera capture remain unverified."
   },
   {
     "feature": "Proximity sensor",
     "status": "Unverified",
-    "description": "Proximity sensor operation remains unverified."
+    "description": "Ultrasonic proximity sensing is under development. Physical proximity detection remains unverified."
   },
   {
-    "feature": "Cellular and GNSS",
+    "feature": "X55 modem boot and control",
+    "status": "Working",
+    "description": "PCIe Gen3 ×2, BHI and Sahara firmware loading, MHI mission mode, EFS synchronization, QRTR and QMI communication and automatic radio activation demonstrated. SELinux remains enforcing.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed modem initialization",
+    "evidence_url": "../news/alioth-cellular.html#initialization"
+  },
+  {
+    "feature": "SIM detection and carrier configuration",
+    "status": "Working",
+    "description": "SIM detection and automatic carrier profile selection demonstrated. SIM hot-swapping remains under development.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed SIM and profile selection",
+    "evidence_url": "../news/alioth-cellular.html#initialization"
+  },
+  {
+    "feature": "Cellular network registration",
+    "status": "Working",
+    "description": "Registered on Telia Lithuania. ModemManager reported LTE and 5G NR. Independent 5G data operation and throughput remain unverified.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed network registration",
+    "evidence_url": "../news/alioth-cellular.html#network"
+  },
+  {
+    "feature": "Mobile internet (IPv4 and IPv6)",
+    "status": "Working",
+    "description": "Wi-Fi disabled during the cellular tests. IPv4 and IPv6 connectivity, DNS and HTTPS worked through ModemManager, NetworkManager, MHI and QMAP/RMNET. Short latency tests recorded 0% packet loss.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed cellular traffic tests",
+    "evidence_url": "../news/alioth-cellular.html#measurements"
+  },
+  {
+    "feature": "SMS",
+    "status": "Partial",
+    "description": "Outgoing SMS was successfully delivered. Incoming SMS remains unverified.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed SMS delivery",
+    "evidence_url": "../news/alioth-cellular.html#telephony"
+  },
+  {
+    "feature": "Voice calling",
+    "status": "Partial",
+    "description": "Incoming calls were detected, answered and established. Call audio is currently unavailable. Outgoing calls remain unverified.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed incoming call establishment",
+    "evidence_url": "../news/alioth-cellular.html#telephony"
+  },
+  {
+    "feature": "Cellular call audio",
+    "status": "Not working",
+    "description": "Calls can connect but audio routing during calls does not work.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed call audio limitation",
+    "evidence_url": "../news/alioth-cellular.html#telephony"
+  },
+  {
+    "feature": "Modem suspend/resume recovery",
+    "status": "Not working",
+    "description": "Modem rediscovery after system suspend/resume is broken. Long-term modem stability remains unverified.",
+    "last_verified": "2026-12-22",
+    "configuration": "Fedora 45 ARM64 KDE / 7.3.8-alioth-revayra-modem-v1 (RAM boot) / U2.1",
+    "evidence": "Maintainer-confirmed resume limitation",
+    "evidence_url": "../news/alioth-cellular.html#remaining"
+  },
+  {
+    "feature": "GPS/GNSS",
     "status": "Unverified",
-    "description": "No cellular or GNSS support is verified on Revayra yet. External Alioth modem research makes the SDX55 path a promising future target, but registration, mobile data, SMS, voice calls and GPS/GNSS still need testing on Revayra."
+    "description": "Revayra GNSS positioning has yet to be physically verified."
   }
 ]
