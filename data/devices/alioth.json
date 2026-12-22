@@ -9,12 +9,14 @@
     "Tested refresh rates": "90 Hz and 120 Hz",
     "Tested hardware": "Global, 8 GB RAM / 256 GB UFS",
     "Operating system": "Fedora Linux 45 ARM64 with KDE Plasma",
-    "Development kernel": "7.3.8-alioth-revayra-sensor-v2 (temporary boot)",
+    "Development kernel": "7.3.8-alioth-revayra-modem-v1 (RAM boot)",
     "Bootloader": "Stock Android bootloader (ABL), no EDK2 UEFI required",
-    "Released": "2021"
+    "Released": "2021",
+    "Modem": "Qualcomm Snapdragon X55 (SDX55M), external PCIe modem",
+    "Modem userspace": "U2.1"
   },
   "codename": "alioth",
   "status": "active",
   "status_label": "Active development · Experimental",
-  "summary": "Native Fedora 45 KDE with Adreno 650 acceleration and experimental stereo. Sensor V2, microphone capture, ~10 W charging, haptics and LED flash now work on the tested unit; stability and YouTube playback errors remain open."
+  "summary": "Native Fedora 45 KDE with accelerated graphics, Sensor V2, microphone, charging, haptics and LED flash. Cellular internet, outgoing SMS and incoming call establishment were demonstrated on December 22. Call audio, modem resume and long-term stability remain open."
 }
