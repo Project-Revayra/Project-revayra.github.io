@@ -16,6 +16,99 @@ def load(path):
 def esc(value):
     return html.escape(str(value), quote=True)
 
+
+CATEGORY_ORDER = [
+    ('system', 'System & boot'),
+    ('display', 'Display & graphics'),
+    ('connectivity', 'Connectivity'),
+    ('audio', 'Sound'),
+    ('usb', 'USB & accessories'),
+    ('power', 'Power & battery'),
+    ('media', 'Video & media'),
+    ('sensors', 'Sensors & input'),
+    ('cellular', 'Cellular & telephony'),
+    ('other', 'Cameras & other'),
+]
+CATEGORY_LABELS = dict(CATEGORY_ORDER)
+STATUS_ORDER = ['Working', 'Partial', 'Experimental', 'Offline-tested', 'Unverified', 'Not working', 'Unresolved']
+
+def slug(value):
+    return re.sub(r'[^a-z0-9]+', '-', value.lower()).strip('-')
+
+def hardware_tabs(rows):
+    grouped = {}
+    for row in rows:
+        category = row.get('category', 'other')
+        if category not in CATEGORY_LABELS:
+            category = 'other'
+        grouped.setdefault(category, []).append(row)
+    tabs = []
+    panels = []
+    first = True
+    for category, label in CATEGORY_ORDER:
+        if category not in grouped:
+            continue
+        items = grouped[category]
+        counts = {}
+        for row in items:
+            counts[row['status']] = counts.get(row['status'], 0) + 1
+        summary = ' · '.join(
+            '{} {}'.format(counts[status], status)
+            for status in sorted(counts, key=lambda s: (STATUS_ORDER.index(s) if s in STATUS_ORDER else len(STATUS_ORDER), s))
+        )
+        tab_id = 'hw-tab-' + category
+        panel_id = 'hw-panel-' + category
+        tabs.append(
+            '<button type="button" class="hw-tab" role="tab" id="{tab_id}" aria-controls="{panel_id}" aria-selected="{selected}" data-hw-tab="{category}">'
+            '<span>{label}</span><span class="hw-tab-count">{count}</span></button>'.format(
+                tab_id=tab_id, panel_id=panel_id, selected='true' if first else 'false',
+                category=esc(category), label=esc(label), count=len(items)
+            )
+        )
+        item_html = []
+        for row in items:
+            status = row['status']
+            status_class = 'status ' + slug(status)
+            description = esc(row.get('description') or '')
+            if row.get('evidence_url'):
+                description += ' <a href="{}">{}</a>.'.format(esc(row['evidence_url']), esc(row.get('evidence') or 'Evidence'))
+            elif row.get('evidence'):
+                description += ' {}'.format(esc(row['evidence']))
+                if not description.rstrip().endswith('.'):
+                    description += '.'
+            date = row.get('last_verified') or row.get('baseline_date')
+            if date:
+                if not description:
+                    description = ''
+                else:
+                    description += ' '
+                if not row.get('last_verified') and row.get('baseline_date'):
+                    description += 'Baseline '
+                description += '<time datetime="{0}">{0}</time>'.format(esc(date))
+                if row.get('configuration'):
+                    description += ' · ' + esc(row['configuration'])
+                description += '.'
+            elif not description and row.get('configuration'):
+                description = esc(row['configuration']) + '.'
+            desc_html = '<p class="hw-desc">{}</p>'.format(description) if description else ''
+            item_html.append(
+                '<li class="hw-item"><div class="hw-item-head"><h3>{feature}</h3><span class="{status_class}">{status}</span></div>{desc}</li>'.format(
+                    feature=esc(row['feature']), status_class=esc(status_class), status=esc(status), desc=desc_html
+                )
+            )
+        panels.append(
+            '<div class="hw-panel" role="tabpanel" id="{panel_id}" aria-labelledby="{tab_id}" data-hw-panel="{category}">'
+            '<p class="hw-summary">{summary}</p><ul class="hw-list">{items}</ul></div>'.format(
+                panel_id=panel_id, tab_id=tab_id, category=esc(category), summary=esc(summary), items=''.join(item_html)
+            )
+        )
+        first = False
+    return (
+        '<div class="hw-tabs" data-hw-tabs>'
+        '<div class="hw-tablist" role="tablist" aria-label="Hardware compatibility categories">{tabs}</div>'
+        '{panels}</div>'
+    ).format(tabs=''.join(tabs), panels=''.join(panels))
+
 def build(output):
     project = load('data/project.json')
     output.mkdir(parents=True, exist_ok=True)
@@ -59,19 +152,7 @@ def build(output):
             )
             specs = '<dl class="specs">' + ''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(esc(k),esc(v)) for k,v in device['specifications'].items()) + '</dl>'
             rows = load('data/hardware/' + path.stem + '.json')
-            table = '<div class="table-wrap"><table><thead><tr><th>Subsystem</th><th>Status</th><th>Evidence / limitations</th></tr></thead><tbody>'
-            for row in rows:
-                description = esc(row['description'])
-                if row.get('evidence_url'):
-                    description += ' <a href="{}">{}</a>.'.format(esc(row['evidence_url']), esc(row['evidence']))
-                    if row['last_verified']:
-                        description += ' <time datetime="{0}">{0}</time> · {1}.'.format(
-                            esc(row['last_verified']), esc(row['configuration'])
-                        )
-                table += '<tr><td>{}</td><td>{}</td><td>{}</td></tr>'.format(
-                    esc(row['feature']), esc(row['status']), description
-                )
-            table += '</tbody></table></div>'
+            table = hardware_tabs(rows)
             body = body.replace('{{device_status}}',status).replace('{{specifications}}',specs).replace('{{hardware}}',table)
         description = esc(page.get('description') or DEFAULT_DESCRIPTION)
         content = template.replace('{{title}}',esc(page['title'])).replace('{{description}}',description).replace('{{prefix}}',prefix).replace('{{navigation}}',nav).replace('{{canonical}}',esc(project['base_url'].rstrip('/')+'/'+str(path))).replace('{{body}}',body).replace('{{footer}}',footer.replace('{{prefix}}',prefix))

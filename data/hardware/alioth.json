@@ -1,6 +1,7 @@
 [
   {
     "feature": "Native boot, desktop and UFS",
+    "category": "system",
     "status": "Working",
     "description": "The stock Android bootloader starts Fedora 45 ARM64 with KDE Plasma from internal UFS without an EDK2 stage. Temporary Sensor V2 and Audio V6 boots also worked on the Global test unit.",
     "last_verified": "2026-12-21",
@@ -10,6 +11,7 @@
   },
   {
     "feature": "Multicore stability",
+    "category": "system",
     "status": "Experimental",
     "description": "Improved in short trials. With automatic THP disabled, the phone stayed responsive during about 26 minutes of active testing, and a read-only check after nearly two hours of uptime on Sensor V2 found the services healthy. The original root cause and long-term stability remain unverified.",
     "last_verified": "2026-12-21",
@@ -19,6 +21,7 @@
   },
   {
     "feature": "Touchscreen",
+    "category": "display",
     "status": "Working",
     "description": "Touch input works on the tested panel.",
     "last_verified": "2026-12-12",
@@ -28,6 +31,7 @@
   },
   {
     "feature": "AMOLED and refresh rates",
+    "category": "display",
     "status": "Working",
     "description": "Native 1080 × 2400 display at 90 Hz and 120 Hz. Both modes were used during power testing.",
     "last_verified": "2026-12-13",
@@ -37,6 +41,7 @@
   },
   {
     "feature": "60 Hz display mode",
+    "category": "display",
     "status": "Not working",
     "description": "The current Linux display configuration exposes 90 Hz and 120 Hz only.",
     "last_verified": "2026-12-13",
@@ -46,11 +51,13 @@
   },
   {
     "feature": "Automatic brightness, HDR and variable refresh rate",
+    "category": "display",
     "status": "Unverified",
     "description": "These display features are outside the demonstrated configuration."
   },
   {
     "feature": "Adreno 650 and OpenGL",
+    "category": "display",
     "status": "Working",
     "description": "MSM DRM exposes a GPU render node. KDE uses Mesa Freedreno for hardware rendering. OpenGL ES 3.2 and a physical KMS cube run were reported. The longer run logged 445,849 GPU submissions and an equal retirement count.",
     "last_verified": "2026-12-14",
@@ -60,6 +67,7 @@
   },
   {
     "feature": "Vulkan through Turnip",
+    "category": "display",
     "status": "Partial",
     "description": "Vulkan initialization and real GPU buffer copies work. Broader application compatibility and gaming remain unverified.",
     "last_verified": "2026-12-13",
@@ -69,6 +77,7 @@
   },
   {
     "feature": "USB device mode and development access",
+    "category": "usb",
     "status": "Working",
     "description": "USB peripheral mode supplies a USB Ethernet gadget with SSH access for development.",
     "last_verified": "2026-12-13",
@@ -78,6 +87,7 @@
   },
   {
     "feature": "USB OTG host",
+    "category": "usb",
     "status": "Partial",
     "description": "Host mode was demonstrated. Powered docking and seamless transitions between host, external charging and peripheral mode require further testing.",
     "last_verified": "2026-12-13",
@@ -87,6 +97,7 @@
   },
   {
     "feature": "Wi-Fi",
+    "category": "connectivity",
     "status": "Working",
     "description": "Native ath11k PCIe networking works on QCA6390. KDE has occasionally indicated limited connectivity while networking worked. Power saving is disabled in this configuration.",
     "last_verified": "2026-12-12",
@@ -96,6 +107,7 @@
   },
   {
     "feature": "Bluetooth",
+    "category": "connectivity",
     "status": "Partial",
     "description": "Controller initialization and scanning work. Pairing, Bluetooth audio and broader peripheral compatibility remain unverified.",
     "last_verified": "2026-12-12",
@@ -105,6 +117,7 @@
   },
   {
     "feature": "Qualcomm ADSP",
+    "category": "audio",
     "status": "Working",
     "description": "The audio DSP firmware boots with the corrected device tree for the tested Global hardware.",
     "last_verified": "2026-12-12",
@@ -114,6 +127,7 @@
   },
   {
     "feature": "Internal stereo audio",
+    "category": "audio",
     "status": "Experimental",
     "description": "The maintainer verified stereo music and tuned both speakers on the Global unit. Independent kernel gain limits and per-channel filters are active. Factory-equivalent protection is absent.",
     "last_verified": "2026-12-15",
@@ -123,6 +137,7 @@
   },
   {
     "feature": "Automatic desktop audio initialization",
+    "category": "audio",
     "status": "Offline-tested",
     "description": "Audio V7 validates the stereo graph and applies a 25% starting volume. Physical startup and suspend/resume still require testing.",
     "last_verified": "2026-12-15",
@@ -132,6 +147,7 @@
   },
   {
     "feature": "Battery reporting",
+    "category": "power",
     "status": "Working",
     "description": "The fuel gauge exposes battery percentage, voltage, current and temperature. Readings were collected on battery power and have yet to be verified against external instrumentation.",
     "last_verified": "2026-12-13",
@@ -141,6 +157,7 @@
   },
   {
     "feature": "USB charging",
+    "category": "power",
     "status": "Working",
     "description": "A charging driver was added and the tested Global unit now charges at approximately 10 W. Sustained charging, thermal behavior, fast-charging protocols and broad charger compatibility still need validation; keep to the tested charging configuration.",
     "last_verified": "2026-12-21",
@@ -150,6 +167,7 @@
   },
   {
     "feature": "CPU frequency and idle",
+    "category": "system",
     "status": "Partial",
     "description": "All eight CPUs, schedutil and deeper CPU idle states remained active. EPSS warnings persist at the original frequency limits.",
     "last_verified": "2026-12-14",
@@ -159,6 +177,7 @@
   },
   {
     "feature": "GPU frequency and runtime power management",
+    "category": "power",
     "status": "Working",
     "description": "GPU scaling covers 305–670 MHz. Automatic runtime suspension was observed.",
     "last_verified": "2026-12-13",
@@ -168,6 +187,7 @@
   },
   {
     "feature": "Iris and UFS runtime power management",
+    "category": "power",
     "status": "Working",
     "description": "The video accelerator and internal UFS storage were reported runtime-suspended during idle sampling.",
     "last_verified": "2026-12-13",
@@ -177,6 +197,7 @@
   },
   {
     "feature": "Thermal sensors and cooling devices",
+    "category": "power",
     "status": "Working",
     "description": "CPU sensors peaked at 66.7 °C and 83.0 °C across two different workloads. Sustained thermal behavior needs further validation.",
     "last_verified": "2026-12-14",
@@ -186,6 +207,7 @@
   },
   {
     "feature": "H.264 encoding and decoding",
+    "category": "media",
     "status": "Working",
     "description": "The native Iris V4L2 encoder-to-decoder smoke test completed with 60 NV12 frames at 640 × 384 and 30 FPS.",
     "last_verified": "2026-12-13",
@@ -195,6 +217,7 @@
   },
   {
     "feature": "VP9 hardware decoding",
+    "category": "media",
     "status": "Experimental",
     "description": "Native Iris V4L2 decoded the tested 1080p60 VP9 Profile 0 clip and matched all 3,600 visible reference frames. Broader VP9 compatibility remains unverified.",
     "last_verified": "2026-12-13",
@@ -204,6 +227,7 @@
   },
   {
     "feature": "MPV VA-API hardware playback",
+    "category": "media",
     "status": "Experimental",
     "description": "The dedicated Revayra MPV launcher uses the Iris VA-API backend and Vulkan buffer copies for sustained 1080p60 VP9 on Wayland.",
     "last_verified": "2026-12-13",
@@ -213,6 +237,7 @@
   },
   {
     "feature": "Firefox hardware video decoding",
+    "category": "media",
     "status": "Unresolved",
     "description": "Firefox hardware decoding remains unresolved in the tested setup. RDD sandbox DMA heap access was a blocker during bring-up. Native Iris and dedicated MPV results cover separate paths.",
     "last_verified": "2026-12-13",
@@ -222,6 +247,7 @@
   },
   {
     "feature": "YouTube playback in Firefox",
+    "category": "media",
     "status": "Partial",
     "description": "Playback still encounters errors. Firefox and KDE remained responsive after the error during testing.",
     "last_verified": "2026-12-15",
@@ -231,11 +257,13 @@
   },
   {
     "feature": "HEVC, 10-bit and 4K video",
+    "category": "media",
     "status": "Unverified",
     "description": "The tested video configuration has no published validation for these formats or resolutions."
   },
   {
     "feature": "Accelerometer",
+    "category": "sensors",
     "status": "Working",
     "description": "Accelerometer readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Other sensor variants and hardware revisions remain unverified.",
     "last_verified": "2026-12-21",
@@ -245,6 +273,7 @@
   },
   {
     "feature": "Gyroscope",
+    "category": "sensors",
     "status": "Working",
     "description": "Gyroscope readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Longer-term stability and calibration remain unverified.",
     "last_verified": "2026-12-21",
@@ -254,6 +283,7 @@
   },
   {
     "feature": "Magnetometer",
+    "category": "sensors",
     "status": "Working",
     "description": "Magnetometer readings work in the tested configuration and live readings were confirmed in a read-only follow-up after nearly two hours of uptime. Compass calibration and accuracy have not been characterized.",
     "last_verified": "2026-12-21",
@@ -263,6 +293,7 @@
   },
   {
     "feature": "Ambient light sensor",
+    "category": "sensors",
     "status": "Working",
     "description": "Ambient light readings work in the tested configuration and were confirmed in the same read-only follow-up. Automatic brightness behavior remains unverified.",
     "last_verified": "2026-12-21",
@@ -272,6 +303,7 @@
   },
   {
     "feature": "Automatic screen rotation",
+    "category": "sensors",
     "status": "Working",
     "description": "Automatic screen rotation is working and has been physically verified on the tested unit. Rotation behavior across all applications and orientations remains untested.",
     "last_verified": "2026-12-21",
@@ -281,6 +313,7 @@
   },
   {
     "feature": "Automatic sensor initialization",
+    "category": "sensors",
     "status": "Working",
     "description": "Automatic initialization after a fresh boot and active sensor services after nearly two hours of uptime were verified in the tested Sensor V2 configuration. Suspend/resume and longer soak tests still need documentation.",
     "last_verified": "2026-12-21",
@@ -290,6 +323,7 @@
   },
   {
     "feature": "SELinux enforcing",
+    "category": "system",
     "status": "Working",
     "description": "SELinux remains enforcing and was preserved in the tested configuration. Broader policy coverage and application compatibility remain unverified.",
     "last_verified": "2026-12-21",
@@ -299,6 +333,7 @@
   },
   {
     "feature": "SLPI, FastRPC and sensor userspace",
+    "category": "sensors",
     "status": "Working",
     "description": "Sensor V2 initializes the SLPI sensor stack automatically in the tested configuration. A follow-up read-only check confirmed active services and live accelerometer, gyroscope, magnetometer and light samples with no sensor-related kernel or SELinux errors. Suspend/resume, DSP re-enumeration and longer soak tests remain unverified.",
     "last_verified": "2026-12-21",
@@ -308,6 +343,7 @@
   },
   {
     "feature": "Deep SoC sleep and full suspend/resume",
+    "category": "power",
     "status": "Partial",
     "description": "Individual hardware runtime suspend works. Deeper SoC sleep was not entered while awake during the screen-off test. Full system suspend/resume and deep standby power remain unverified.",
     "last_verified": "2026-12-13",
@@ -317,6 +353,7 @@
   },
   {
     "feature": "Microphone",
+    "category": "audio",
     "status": "Working",
     "description": "Microphone capture support was added and works in the tested configuration. Call audio, secondary capture paths and voice routing remain unverified.",
     "last_verified": "2026-12-21",
@@ -326,6 +363,7 @@
   },
   {
     "feature": "Haptics",
+    "category": "sensors",
     "status": "Working",
     "description": "Haptic feedback was reported working on the tested unit. Longer patterns and sustained use remain unverified.",
     "last_verified": "2026-12-21",
@@ -335,6 +373,7 @@
   },
   {
     "feature": "LED flash",
+    "category": "other",
     "status": "Working",
     "description": "The LED flash was reported working on the tested unit. Camera capture and automatic flash behavior remain unverified.",
     "last_verified": "2026-12-21",
@@ -344,16 +383,19 @@
   },
   {
     "feature": "Fingerprint and cameras",
+    "category": "other",
     "status": "Unverified",
     "description": "Fingerprint and camera integration are under development. Physical fingerprint authentication and camera capture remain unverified."
   },
   {
     "feature": "Proximity sensor",
+    "category": "sensors",
     "status": "Unverified",
     "description": "Ultrasonic proximity sensing is under development. Physical proximity detection remains unverified."
   },
   {
     "feature": "X55 modem boot and control",
+    "category": "cellular",
     "status": "Working",
     "description": "PCIe Gen3 ×2, BHI and Sahara firmware loading, MHI mission mode, EFS synchronization, QRTR and QMI communication and automatic radio activation demonstrated. SELinux remains enforcing.",
     "last_verified": "2026-12-22",
@@ -363,6 +405,7 @@
   },
   {
     "feature": "SIM detection and carrier configuration",
+    "category": "cellular",
     "status": "Working",
     "description": "SIM detection and automatic carrier profile selection demonstrated. SIM hot-swapping remains under development.",
     "last_verified": "2026-12-22",
@@ -372,6 +415,7 @@
   },
   {
     "feature": "Cellular network registration",
+    "category": "cellular",
     "status": "Working",
     "description": "Registered on Telia Lithuania. ModemManager reported LTE and 5G NR. Independent 5G data operation and throughput remain unverified.",
     "last_verified": "2026-12-22",
@@ -381,6 +425,7 @@
   },
   {
     "feature": "Mobile internet (IPv4 and IPv6)",
+    "category": "cellular",
     "status": "Working",
     "description": "Wi-Fi disabled during the cellular tests. IPv4 and IPv6 connectivity, DNS and HTTPS worked through ModemManager, NetworkManager, MHI and QMAP/RMNET. Short latency tests recorded 0% packet loss.",
     "last_verified": "2026-12-22",
@@ -390,6 +435,7 @@
   },
   {
     "feature": "SMS",
+    "category": "cellular",
     "status": "Partial",
     "description": "Outgoing SMS was successfully delivered. Incoming SMS remains unverified.",
     "last_verified": "2026-12-22",
@@ -399,6 +445,7 @@
   },
   {
     "feature": "Voice calling",
+    "category": "cellular",
     "status": "Partial",
     "description": "Incoming calls were detected, answered and established. Call audio is currently unavailable. Outgoing calls remain unverified.",
     "last_verified": "2026-12-22",
@@ -408,6 +455,7 @@
   },
   {
     "feature": "Cellular call audio",
+    "category": "audio",
     "status": "Not working",
     "description": "Calls can connect but audio routing during calls does not work.",
     "last_verified": "2026-12-22",
@@ -417,6 +465,7 @@
   },
   {
     "feature": "Modem suspend/resume recovery",
+    "category": "cellular",
     "status": "Not working",
     "description": "Modem rediscovery after system suspend/resume is broken. Long-term modem stability remains unverified.",
     "last_verified": "2026-12-22",
@@ -426,6 +475,7 @@
   },
   {
     "feature": "GPS/GNSS",
+    "category": "sensors",
     "status": "Unverified",
     "description": "Revayra GNSS positioning has yet to be physically verified."
   }

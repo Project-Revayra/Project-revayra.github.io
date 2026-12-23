@@ -71,3 +71,34 @@ if (form) {
     });
   }
 }
+
+document.querySelectorAll('[data-hw-tabs]').forEach((container) => {
+  const tabs = [...container.querySelectorAll('[data-hw-tab]')];
+  const panels = [...container.querySelectorAll('[data-hw-panel]')];
+  if (!tabs.length || !panels.length) return;
+  const select = (category, focus) => {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.hwTab === category;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.hwPanel !== category;
+    });
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab.dataset.hwTab, false));
+    tab.addEventListener('keydown', (event) => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      select(tabs[next].dataset.hwTab, true);
+    });
+  });
+  select(tabs[0].dataset.hwTab, false);
+});

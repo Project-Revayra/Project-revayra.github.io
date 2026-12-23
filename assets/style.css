@@ -28,3 +28,25 @@ h1{font-size:clamp(1.9rem,3vw,2.7rem)}
 .audio-path ol li+li::before{content:"↓";color:var(--green);margin-right:.5rem}
 .audio-path ul{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.45rem}
 @media(max-width:480px){.audio-path ul{grid-template-columns:1fr}}
+
+/* Hardware compatibility tabs. */
+.status.partial,.status.experimental,.status.offline-tested{background:#f8edda;color:#76541b}
+.status.not-working,.status.unresolved{background:#f8e6e4;color:#7a2f25}
+.status.unverified{background:#edf0ee;color:#4f5c55}
+.hw-tabs{margin:18px 0 26px;min-width:0}
+.hw-tablist{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;border-bottom:1px solid var(--line);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.hw-tab{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:5px;padding:8px 12px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.hw-tab:hover{border-color:#aebcb1;color:var(--ink)}
+.hw-tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.hw-tab-count{display:inline-block;min-width:1.5em;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:.75rem;font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+.hw-tab[aria-selected=true] .hw-tab-count{background:rgba(255,255,255,.2);color:#fff}
+.hw-panel{margin-top:16px}
+.hw-summary{font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.hw-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hw-item{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:14px 16px;margin:0}
+.hw-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hw-item-head h3{font-size:1rem;margin:0;letter-spacing:-.01em}
+.hw-item-head .status{flex:0 0 auto}
+.hw-desc{margin:8px 0 0;color:var(--muted);font-size:.91rem;overflow-wrap:anywhere}
+.hw-desc a{overflow-wrap:anywhere}
+@media(max-width:640px){.hw-item{padding:12px}.hw-item-head h3{font-size:.96rem}}

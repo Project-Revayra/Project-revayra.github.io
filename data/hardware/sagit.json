@@ -1,6 +1,7 @@
 [
   {
     "feature": "Boot / UFS",
+    "category": "system",
     "status": "Working",
     "description": "EDK2, rEFInd and GRUB boot Fedora from internal ext4 storage.",
     "configuration": "Maintainer-reported development builds",
@@ -11,6 +12,7 @@
   },
   {
     "feature": "Display / touchscreen",
+    "category": "display",
     "status": "Working",
     "description": "On-device KDE and touch input; more tuning planned.",
     "configuration": "Maintainer-reported development builds",
@@ -21,6 +23,7 @@
   },
   {
     "feature": "GPU acceleration",
+    "category": "display",
     "status": "Working",
     "description": "Mesa Freedreno FD540 and native MSM DRM; scaling needs refinement.",
     "configuration": "Maintainer-reported development builds",
@@ -31,6 +34,7 @@
   },
   {
     "feature": "KDE Plasma",
+    "category": "system",
     "status": "Working",
     "description": "Desktop running; responsiveness is being refined.",
     "configuration": "Maintainer-reported development builds",
@@ -41,6 +45,7 @@
   },
   {
     "feature": "Wi-Fi",
+    "category": "connectivity",
     "status": "Experimental",
     "description": "Split A-MSDU receive-path fix passed sustained tests in an experimental build; 93 Mbps download reported.",
     "configuration": "Maintainer-reported development builds",
@@ -51,6 +56,7 @@
   },
   {
     "feature": "Bluetooth",
+    "category": "connectivity",
     "status": "Working",
     "description": "Earlier maintainer-reported operation; full feature coverage not completed.",
     "configuration": "Maintainer-reported development builds",
@@ -61,6 +67,7 @@
   },
   {
     "feature": "USB peripheral / networking",
+    "category": "usb",
     "status": "Experimental",
     "description": "PC charging and Ethernet gadget SSH restored after host testing.",
     "configuration": "Maintainer-reported development builds",
@@ -71,6 +78,7 @@
   },
   {
     "feature": "USB OTG / role switching",
+    "category": "usb",
     "status": "Experimental",
     "description": "Native VBUS boost and host accessory enumeration, no reboot in tested workflow.",
     "configuration": "Maintainer-reported development builds",
@@ -81,6 +89,7 @@
   },
   {
     "feature": "Powered USB docking",
+    "category": "usb",
     "status": "Experimental",
     "description": "Keyboard and mouse while charging in a tested dock; a later reinsertion caused a lockout, and recovery needs further validation.",
     "configuration": "Maintainer-reported development builds",
@@ -91,6 +100,7 @@
   },
   {
     "feature": "Charging / battery",
+    "category": "power",
     "status": "Experimental",
     "description": "Conservative 500 mA sink ceiling is the preference; full safety characterization incomplete.",
     "configuration": "Maintainer-reported development builds",
@@ -101,6 +111,7 @@
   },
   {
     "feature": "Internal speaker audio",
+    "category": "audio",
     "status": "Experimental",
     "description": "Audible TFA9888 bypass with conservative per-channel limits; complete factory DSP protection not established.",
     "configuration": "Maintainer-reported development builds",
@@ -111,6 +122,7 @@
   },
   {
     "feature": "Haptics",
+    "category": "sensors",
     "status": "Experimental",
     "description": "Controlled PMI8998 LRA pulses observed; integration and intensity persistence need validation.",
     "configuration": "Maintainer-reported development builds",
@@ -121,6 +133,7 @@
   },
   {
     "feature": "Accelerometer / rotation",
+    "category": "sensors",
     "status": "Working",
     "description": "KDE automatic rotation works; responsiveness is a future optimization target.",
     "configuration": "Maintainer-reported development builds",
@@ -131,6 +144,7 @@
   },
   {
     "feature": "H.264 playback",
+    "category": "media",
     "status": "Working",
     "description": "Dragon Player rendered video after codec integration; hardware decode not established.",
     "configuration": "Maintainer-reported development builds",
@@ -141,6 +155,7 @@
   },
   {
     "feature": "Modem / QRTR",
+    "category": "cellular",
     "status": "Partial",
     "description": "Intermittent startup watchdog recovery needs investigation.",
     "configuration": "Maintainer-reported development builds",
@@ -151,6 +166,7 @@
   },
   {
     "feature": "Calls / SMS / mobile data",
+    "category": "cellular",
     "status": "Unverified",
     "description": "No cellular support claim.",
     "configuration": "Maintainer-reported development builds",
@@ -161,6 +177,7 @@
   },
   {
     "feature": "Suspend / deep sleep",
+    "category": "power",
     "status": "Unverified",
     "description": "Reliable suspend/resume and measured consumption still needed.",
     "configuration": "Maintainer-reported development builds",
@@ -171,6 +188,7 @@
   },
   {
     "feature": "Cameras / GPS / NFC",
+    "category": "other",
     "status": "Unverified",
     "description": "No Revayra compatibility claim.",
     "configuration": "Maintainer-reported development builds",
@@ -181,6 +199,7 @@
   },
   {
     "feature": "Other sensors / LEDs",
+    "category": "sensors",
     "status": "Unverified",
     "description": "Notification LEDs and capacitive lighting remain unverified; haptics have been demonstrated in an experimental build.",
     "configuration": "Maintainer-reported development builds",
