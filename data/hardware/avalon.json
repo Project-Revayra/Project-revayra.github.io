@@ -1,6 +1,7 @@
 [
   {
     "feature": "Mu-Silicium UEFI debug boot",
+    "category": "system",
     "status": "Experimental",
     "description": "A debug Mu-Silicium UEFI image was reported to boot on hardware. It preserves inherited display mappings, skips storage/UFS and USB initialization and contains no bootable OS. No image log or photograph is published.",
     "last_verified": "2026-12-21",
@@ -10,6 +11,7 @@
   },
   {
     "feature": "UFS storage I/O build",
+    "category": "system",
     "status": "Unverified",
     "description": "The reported debug firmware boot skipped UFS initialization. A separate experimental I/O image enables UFS and SMMU handling, but has not been hardware-tested; no working storage path has been demonstrated.",
     "last_verified": "2026-12-21",
@@ -19,6 +21,7 @@
   },
   {
     "feature": "USB",
+    "category": "usb",
     "status": "Unverified",
     "description": "The reported debug firmware boot skipped USB initialization. A separate experimental I/O image enables USB and SMMU handling, but has not been hardware-tested; no working USB path has been demonstrated.",
     "last_verified": "2026-12-21",
@@ -28,6 +31,7 @@
   },
   {
     "feature": "EDK2 Mu silicon port",
+    "category": "system",
     "status": "Experimental",
     "description": "An EDK2 Mu UEFI port was attempted as part of early firmware work. A debug build was reported to boot on hardware; no usable Linux boot path has been demonstrated.",
     "last_verified": "2026-12-21",
@@ -37,6 +41,7 @@
   },
   {
     "feature": "Android bootloader Linux boot",
+    "category": "system",
     "status": "Not working",
     "description": "Trying to boot Linux through the Android bootloader did not succeed.",
     "last_verified": "2026-12-21",
@@ -46,6 +51,7 @@
   },
   {
     "feature": "ACPI / power management",
+    "category": "power",
     "status": "Not working",
     "description": "Attempting to port ACPI to the device caused the phone to freeze completely. Power management support remains unavailable.",
     "last_verified": "2026-12-21",
@@ -55,6 +61,7 @@
   },
   {
     "feature": "Linux 7.3.8 kernel port",
+    "category": "system",
     "status": "Not working",
     "description": "An attempt to port and boot a Linux 7.3.8 kernel did not succeed.",
     "last_verified": "2026-12-21",
@@ -64,26 +71,31 @@
   },
   {
     "feature": "Display / touch",
+    "category": "display",
     "status": "Unverified",
     "description": "An inherited display mapping let the debug firmware draw diagnostics, but no cold panel initialization, touch input or Linux display support has been verified."
   },
   {
     "feature": "Graphics",
+    "category": "display",
     "status": "Unverified",
     "description": "No validated graphics support has been demonstrated."
   },
   {
     "feature": "Wi-Fi / Bluetooth",
+    "category": "connectivity",
     "status": "Unverified",
     "description": "No validated wireless support has been demonstrated."
   },
   {
     "feature": "Audio",
+    "category": "audio",
     "status": "Unverified",
     "description": "No validated audio support has been demonstrated."
   },
   {
     "feature": "Suspend / telephony",
+    "category": "power",
     "status": "Unverified",
     "description": "No validated suspend or telephony support has been demonstrated."
   }

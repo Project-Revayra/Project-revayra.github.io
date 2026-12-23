@@ -32,9 +32,11 @@ def main(root):
    if dest.is_dir():dest=dest/'index.html'
    if not dest.is_file():errors.append(f'{f}: missing {ref}')
    elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:errors.append(f'{f}: missing anchor {ref}')
+ categories={'system','display','connectivity','audio','usb','power','media','sensors','cellular','other'}
  for file in (ROOT/'data/hardware').glob('*.json'):
   for row in json.loads(file.read_text()):
    if not row.get('feature') or not row.get('status'):errors.append(f'{file}: missing feature or status')
+   if row.get('category') not in categories:errors.append(f'{file}: missing or unknown category')
  planned=json.loads((ROOT/'data/releases/planned.json').read_text())
  try:
   date.fromisoformat(planned['target_date'])

@@ -1,6 +1,7 @@
 [
   {
     "feature": "Native boot / storage",
+    "category": "system",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -10,6 +11,7 @@
   },
   {
     "feature": "Display / touch",
+    "category": "display",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -19,6 +21,7 @@
   },
   {
     "feature": "Graphics",
+    "category": "display",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -28,6 +31,7 @@
   },
   {
     "feature": "Wi-Fi / Bluetooth",
+    "category": "connectivity",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -37,6 +41,7 @@
   },
   {
     "feature": "Audio",
+    "category": "audio",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -46,6 +51,7 @@
   },
   {
     "feature": "USB-C / charging",
+    "category": "power",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
@@ -55,6 +61,7 @@
   },
   {
     "feature": "Suspend / telephony",
+    "category": "power",
     "status": "Unverified",
     "description": "",
     "last_verified": null,
